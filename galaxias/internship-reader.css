@@ -1,0 +1,34 @@
+.internship-reader{position:absolute;right:3%;top:9%;width:57%;height:84%;z-index:7;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;color:#eee;scrollbar-width:thin;scrollbar-color:#ffffff55 transparent;padding:32px 18px 40px;background:none;border:0;}
+.internship-reader[hidden],.internship-selected-label[hidden]{display:none!important;}
+.internship-reader-close{position:sticky;float:right;top:0;z-index:2;padding:0;width:32px;height:32px;border:0;background:none;color:inherit;font:32px/1 sans-serif;}
+.internship-reader .internship-entry-heading{position:static;display:block;width:auto;padding:0 40px 0 0;font:inherit;letter-spacing:normal;}
+.internship-entry-heading h3{font-size:24px;font-weight:400;margin:0 0 10px;}
+.internship-entry-heading p{font-size:11px;line-height:1.7;color:#bbb;margin:0 0 28px;}
+.internship-language-head,.internship-translation-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;}
+.internship-language-head{font-size:11px;letter-spacing:.08em;color:#aaa;padding-bottom:10px;}
+.internship-translation-row p{font-size:12px;line-height:1.95;margin:0 0 22px;overflow-wrap:anywhere;color:#dedede;text-shadow:0 1px 8px #000;}
+.internship-translation-row p[lang=en]{line-height:1.85;}
+.internship-selected-label{position:absolute;z-index:6;transform:translateX(-50%);text-align:center;pointer-events:none;color:#eee;text-shadow:0 1px 8px #000;white-space:nowrap;}
+.internship-selected-label strong{font-size:19px;font-weight:400;}.internship-selected-label small{display:block;font-size:11px;margin-top:6px;}.internship-selected-label p{font-size:10px;line-height:1.8;color:#aaa;margin-top:16px;}
+.internship-reading .life-heading,.internship-reading .life-primary-note,.internship-reading .life-surface-notes{visibility:hidden;}
+.internship-reading>.universe-pause{display:none;}
+@media(max-width:700px){.internship-reader{right:1%;width:62%;top:16%;height:78%;padding:25px 8px;}.internship-language-head,.internship-translation-row{gap:12px;}.internship-translation-row p{font-size:10px;line-height:1.8;}.internship-entry-heading h3{font-size:19px;}.internship-selected-label p{white-space:normal;width:125px;}.internship-selected-label strong{font-size:15px;}}
+
+.internship-reader{--art-reveal:115%;-webkit-mask-image:linear-gradient(to right,#000 calc(var(--art-reveal) - 15%),transparent var(--art-reveal));mask-image:linear-gradient(to right,#000 calc(var(--art-reveal) - 15%),transparent var(--art-reveal));}
+
+.internship-entry-heading p{white-space:pre-line;}
+.internship-language-head[hidden]{display:none;}
+.exploration-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;}
+.exploration-tabs button{background:none;border:1px solid #ffffff35;border-radius:20px;color:#aaa;padding:8px 13px;font:inherit;font-size:12px;}
+.exploration-tabs button[aria-selected=true]{border-color:#ffffffbb;color:#fff;}
+.exploration-doc-links{display:flex;gap:20px;flex-wrap:wrap;margin:0 0 26px;font-size:11px;color:#bbb;}
+.exploration-doc-links a,.exploration-markdown a{text-decoration:underline;text-underline-offset:4px;}
+.exploration-markdown{font-size:13px;line-height:1.9;color:#ddd;overflow-wrap:anywhere;text-shadow:0 1px 7px #000;}
+.exploration-markdown h2{font-size:21px;font-weight:400;margin:10px 0 24px;line-height:1.5;}
+.exploration-markdown h3{font-size:17px;font-weight:400;margin:30px 0 13px;}
+.exploration-markdown h4,.exploration-markdown h5,.exploration-markdown h6{font-size:14px;font-weight:500;margin:22px 0 10px;}
+.exploration-markdown p{white-space:pre-line;margin:0 0 18px;}
+.exploration-markdown ul,.exploration-markdown ol{padding-left:22px;margin:0 0 20px;}.exploration-markdown li{white-space:pre-line;margin-bottom:9px;}
+.exploration-markdown pre{white-space:pre-wrap;padding:15px;border-left:1px solid #ffffff55;font-size:11px;line-height:1.85;}
+.exploration-markdown code{font-size:.9em;}.exploration-table{overflow-x:auto;margin:18px 0 25px;}
+.exploration-table table{border-collapse:collapse;font-size:11px;min-width:100%;}.exploration-table th,.exploration-table td{border-bottom:1px solid #ffffff25;text-align:left;padding:9px;min-width:80px;}

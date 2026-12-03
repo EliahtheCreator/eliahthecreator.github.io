@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人主页 · 探索我的宇宙</title><link rel="stylesheet" href="style.css?v=64"><link rel="stylesheet" href="drawing-gallery.css?v=13"><link rel="stylesheet" href="internship-reader.css?v=3"></head><body><header class="site-header">
+  <nav class="site-navigation" aria-label="主导航">
+    <a href="#top">首页</a>
+    <div class="galaxy-menu">
+      <button class="galaxy-menu-toggle" aria-expanded="false" aria-controls="planet-menu">Galaxias <span aria-hidden="true">⌄</span></button>
+      <div class="planet-menu" id="planet-menu" aria-hidden="true" inert>
+        <button data-planet="0"><span>Eliah-1A · Life</span><small>我热爱的事</small></button>
+        <button data-planet="1"><span>Eliah-2B · Keywords</span><small>我的关键词</small></button>
+        <button data-planet="2"><span>Eliah-3C · Exploration</span><small>探索与积累</small></button>
+        <button data-planet="3"><span>Eliah-4D · Internship</span><small>实习经历</small></button>
+        <button data-planet="4"><span>Eliah-5E · Education</span><small>教育背景</small></button>
+      </div>
+    </div>
+    <a href="#contact">联系我</a>
+    <div class="theme-modes" role="group" aria-label="显示模式">
+      <button class="mode-button" data-mode="day" aria-pressed="false"><span class="mode-artwork"><span class="mode-icon sol-icon" aria-hidden="true"></span><small>白昼</small></span><span>Sol</span></button>
+      <button class="mode-button" data-mode="night" aria-pressed="true"><span class="mode-artwork"><span class="mode-icon luna-icon" aria-hidden="true"></span><small>夜间</small></span><span>Luna</span></button>
+      <button class="mode-button" data-mode="astra" aria-pressed="false"><span class="mode-artwork"><img class="mode-icon astra-icon" src="assets/astra-star.png" alt=""><small>繁星</small></span><span>Astra*</span></button>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="top">
+    <div class="cover-slides" aria-hidden="true">
+      <img class="cover-slide active" src="cover.jpg" alt="" fetchpriority="high">
+      <img class="cover-slide" src="siena.png" alt="">
+      <img class="cover-slide" src="rome.png" alt="">
+    </div>
+    <div class="hero-content">
+      <h1>This is Eliah.</h1>
+      <div class="hero-introduction">
+        <h2>在探索中，成为自己。</h2>
+        <p lang="en">Galaxias is what I am.</p>
+      </div>
+      <a class="discover" href="#universe">
+        <span aria-hidden="true">↘</span>
+        <div>进入我的宇宙</div>
+      </a>
+    </div>
+    <div class="cover-gallery-controls" aria-label="切换封面照片">
+      <p class="cover-location" aria-live="polite">Florence, Italy</p>
+      <div class="cover-gallery-navigation">
+        <button class="cover-previous" aria-label="上一张照片">←</button>
+        <div class="cover-dots">
+          <button aria-label="佛罗伦萨" aria-pressed="true" data-slide="0"></button>
+          <button aria-label="锡耶纳" aria-pressed="false" data-slide="1"></button>
+          <button aria-label="罗马" aria-pressed="false" data-slide="2"></button>
+        </div>
+        <button class="cover-next" aria-label="下一张照片">→</button>
+      </div>
+    </div>
+
+  </section>
+<section class="universe" id="universe"><div class="intro"><h2 class="galaxy-title">探索<span lang="en">Galaxias</span>，更好地了解我</h2><div>试试拖拽鼠标，或者按住Shift滚动滑轮？</div></div><div class="scene" id="scene"><canvas id="galaxy" aria-label="可拖动的个人星系图"></canvas><div id="labels"></div><div class="zoom-controls"><button data-zoom="-0.15" aria-label="缩小星系">−</button><button data-zoom="0.15" aria-label="放大星系">＋</button></div></div><div class="detail" id="detail" hidden><button id="close" aria-label="关闭">×</button><small id="detail-en"></small><h3 id="detail-title"></h3><div class="detail-body"><p>这里将展示你的相关内容，期待你的故事。</p></div></div></section><section class="contact-section" id="contact"><h2>联系我</h2><dl class="contact-methods"><div><dt>微信</dt><dd>Eliah0521</dd></div><div><dt>手机</dt><dd><a href="tel:17803997920">17803997920</a></dd></div><div><dt>邮箱</dt><dd><a href="mailto:hr@ispark.world">hr@ispark.world</a><small>工作</small><br><a href="mailto:sgzblue123@163.com">sgzblue123@163.com</a><small>个人</small></dd></div></dl></section></main><div class="cursor-dot"></div><div class="cursor-ring"></div><script src="navigation.js?v=8"></script><script src="cover.js?v=2"></script><script type="module" src="scene3d.js?v=139"></script></body></html>

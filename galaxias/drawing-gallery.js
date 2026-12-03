@@ -1,6 +1,6 @@
 import { createThinkingReader } from './thinking-reader.js?v=2';
 import { careerReflection } from './career-reflection.js';
-import { bindDetailExit, revealDetailPanel, wheelUsedDuringPress } from './detail-interaction.js';
+import { bindDetailExit, revealDetailPanel } from './detail-interaction.js?v=2';
 import * as THREE from './three.module.js';
 const drawingWorks=[{title:'no title',zh:'',src:'assets/drawing/work-1.jpg'},{title:'Tears of Steel',zh:'钢铁之泪',src:'assets/drawing/work-2.jpg'},{title:'Embrace my heart',zh:'天空拥抱我破碎的心灵',src:'assets/drawing/work-3.jpg'}];
 export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,kind='drawing'}){
@@ -26,7 +26,7 @@ export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,
  const greeting=document.createElement('div');greeting.className='thinking-transit';greeting.hidden=true;greeting.innerHTML='<span>This is an ever-thinking satellite.</span><small>这是一颗持续思考的卫星。</small>';ui.append(greeting);
  const essayReader=thinking?createThinkingReader():null;
  const careerReader=thinking?createThinkingReader([careerReflection],'职业的思考'):null;
- const viewer=document.createElement('div');viewer.className='drawing-side-panel';viewer.hidden=true;viewer.setAttribute('role','region');viewer.dataset.constellation=kind;viewer.setAttribute('aria-label',thinking?'思考内容':'绘画作品');viewer.innerHTML='<button class="drawing-close" aria-label="返回绘画星座">×</button><section class="drawing-viewer"><img alt=""><div><span></span><small></small><p class="thinking-placeholder" hidden>内容待补充</p><p class="drawing-drag-hint">拖动鼠标可改变视角，按住鼠标左键并滚动滑轮可返回星座</p></div></section>';ui.append(viewer);
+ const viewer=document.createElement('div');viewer.className='drawing-side-panel';viewer.hidden=true;viewer.setAttribute('role','region');viewer.dataset.constellation=kind;viewer.setAttribute('aria-label',thinking?'思考内容':'绘画作品');viewer.innerHTML='<button class="drawing-close" aria-label="返回绘画星座">×</button><section class="drawing-viewer"><img alt=""><div><span></span><small></small><p class="thinking-placeholder" hidden>内容待补充</p><p class="drawing-drag-hint">拖动鼠标可改变视角，按住 Shift 并滚动滑轮可返回星座</p></div></section>';ui.append(viewer);
  if(essayReader) {
   viewer.append(essayReader,careerReader);
   viewer.querySelector('.drawing-close').setAttribute('aria-label','返回思考星座');
@@ -59,13 +59,13 @@ export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,
  function select(index){if(index===hovered)return;releaseTraces();hovered=index;preview.hidden=index<0;if(index<0)return;const source=thinking?0:6;if(index!==source)trace(source,index);if(index<works.length){const w=works[index];preview.innerHTML=`${w.src?`<img src="${w.src}" alt="">`:""}<span>${w.title}</span><small>${w.zh}</small>`;}else preview.innerHTML='<small>作品待添加</small>';}
  sceneEl.addEventListener('pointerdown',e=>{if(phase!=='focused'||e.target.closest('button,.drawing-side-panel'))return;down=[e.clientX,e.clientY];dragged=false;});
  sceneEl.addEventListener('pointermove',e=>{if(phase!=='focused')return;if(e.target.closest('.drawing-side-panel')){select(-1);return;}if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)dragged=true;if(!dragged)select(hit(e));else{select(-1);}});
- sceneEl.addEventListener('pointerup',e=>{if(phase!=='focused'||e.target.closest('.drawing-side-panel,button')||!down)return;if(!dragged&&!wheelUsedDuringPress()){const i=hit(e);if(i>=0&&i<works.length){select(i);const w=works[i];
+ sceneEl.addEventListener('pointerup',e=>{if(phase!=='focused'||e.target.closest('.drawing-side-panel,button')||!down)return;if(!dragged){const i=hit(e);if(i>=0&&i<works.length){select(i);const w=works[i];
  const reader=thinking?(w.title==='Yggdrasil'?essayReader:w.title==='Mjölnir'?careerReader:null):null;
  const reading=Boolean(reader);
  viewer.classList.toggle('reading-essays',reading);
  viewer.querySelector('.drawing-viewer').hidden=reading;
  if(thinking){essayReader.hidden=reader!==essayReader;careerReader.hidden=reader!==careerReader;}
- viewer.querySelector('img').hidden=!w.src;if(w.src)viewer.querySelector('img').src=w.src;else viewer.querySelector('img').removeAttribute('src');viewer.querySelector('.thinking-placeholder').hidden=!!w.src;viewer.querySelector('img').alt=w.title;viewer.querySelector('span').textContent=w.title;viewer.querySelector('small').textContent=w.zh;focusIndex=i;distance=framedDistance();destination();reframe={position:camera.position.clone(),quaternion:camera.quaternion.clone(),start:performance.now()};revealDetail();if(reading)reader.focus({preventScroll:true});select(-1);}}down=null;dragged=false;});
+ viewer.querySelector('img').hidden=!w.src;if(w.src)viewer.querySelector('img').src=w.src;else viewer.querySelector('img').removeAttribute('src');viewer.querySelector('.thinking-placeholder').hidden=!!w.src;viewer.querySelector('img').alt=w.title;viewer.querySelector('span').textContent=w.title;viewer.querySelector('small').textContent=w.zh;focusIndex=i;distance=framedDistance();destination();reframe={position:camera.position.clone(),quaternion:camera.quaternion.clone(),start:performance.now()};revealDetail();if(reading)viewer.querySelector('.drawing-close').focus({preventScroll:true});select(-1);}}down=null;dragged=false;});
  bindDetailExit(sceneEl,()=>phase==='focused'&&!viewer.hidden,()=>{down=null;returnOverview();});
  sceneEl.addEventListener('pointercancel',()=>{down=null;dragged=false;});sceneEl.addEventListener('pointerleave',()=>{select(-1);});
  return{get active(){return phase!=='closed';},exit,

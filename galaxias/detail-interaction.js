@@ -1,25 +1,9 @@
-let primaryDown = false;
-let usedWheel = false;
-window.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'mouse' && e.button === 0) {
-    primaryDown = true;
-    usedWheel = false;
-  }
-}, true);
-function releaseMouse() { primaryDown = false; }
-window.addEventListener('pointerup', releaseMouse, true);
-window.addEventListener('pointercancel', releaseMouse, true);
-window.addEventListener('blur', releaseMouse);
-
-export function wheelUsedDuringPress() { return usedWheel; }
-
 export function bindDetailExit(scene, active, close) {
   scene.addEventListener('wheel', e => {
-    if (!active() || e.shiftKey || !(primaryDown || (e.buttons & 1)) ||
-        !e.deltaY || e.target.closest('.drawing-side-panel,.internship-reader')) return;
+    if (!active() || !e.shiftKey || !(e.deltaY || e.deltaX) || e.target.closest('.drawing-side-panel,.internship-reader')) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    usedWheel = true;
+    scene.dispatchEvent(new Event('detail-wheel-exit'));
     close();
   }, {passive:false});
 }

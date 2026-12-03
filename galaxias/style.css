@@ -829,3 +829,10 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
 .education-copy p{margin:0 0 15px!important;font-size:12px!important;line-height:1.8!important;letter-spacing:0!important;}.education-copy p:last-child{margin-bottom:0!important;}.education-copy span{display:block;}.education-label{width:280px;}
 .education-detail{background:#11111160;border:0;box-shadow:none;backdrop-filter:blur(8px);}.education-detail #detail-title,.education-detail #detail-en{display:none;}.education-detail .education-copy{padding-top:15px;}
 @media(max-width:650px){.contact-methods{grid-template-columns:1fr;text-align:center;gap:25px;}}
+
+.planet-nav-row{position:relative;display:flex;align-items:center;}
+.planet-menu .satellite-toggle{width:auto;flex:none;padding:12px 9px;font-size:18px;}
+.satellite-menu{position:absolute;left:100%;top:0;width:210px;padding:6px;background:rgba(18,18,20,.72);backdrop-filter:blur(14px);border-radius:8px;opacity:0;visibility:hidden;transform:translateX(-7px);transition:opacity .25s,transform .25s,visibility .25s;}
+.planet-nav-row.expanded>.satellite-menu{opacity:1;visibility:visible;transform:translateX(0);z-index:2;}
+@media(max-width:600px){.planet-menu{width:min(48vw,210px);left:0;}.satellite-menu{width:min(43vw,190px);}.planet-menu button{padding:9px 7px;}}
+@media(prefers-reduced-motion:reduce){.satellite-menu{transition:none;}}

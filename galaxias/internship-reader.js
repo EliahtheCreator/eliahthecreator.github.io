@@ -1,4 +1,4 @@
-import { bindDetailExit, revealDetailPanel } from './detail-interaction.js';
+import { bindDetailExit, revealDetailPanel } from './detail-interaction.js?v=2';
 import * as THREE from './three.module.js';
 import { internshipExperiences } from './internship-experiences.js?v=2';
 
@@ -6,7 +6,7 @@ export function createInternshipReader({sceneEl,camera,planet,lifeSystem,satelli
   const ui=document.createElement('section');ui.className='internship-reader';ui.hidden=true;ui.setAttribute('aria-label','实习经历');ui.dataset.reader='internship';
   ui.innerHTML='<button class="internship-reader-close" aria-label="返回实习小星系">×</button><header class="internship-entry-heading"><h3></h3><p></p></header><div class="internship-language-head"><span lang="en">English</span><span>中文</span></div><div class="internship-entry-body"></div>';
   sceneEl.append(ui);
-  const label=document.createElement('div');label.className='internship-selected-label';label.hidden=true;label.innerHTML='<strong></strong><small></small><p>拖动鼠标可改变视角<br>按住鼠标左键并滚动滑轮可返回小星系</p>';sceneEl.append(label);
+  const label=document.createElement('div');label.className='internship-selected-label';label.hidden=true;label.innerHTML='<strong></strong><small></small><p>拖动鼠标可改变视角<br>按住 Shift 并滚动滑轮可返回小星系</p>';sceneEl.append(label);
   let phase='closed',index=0,yaw=0,pitch=0,distance=1,start=0;
   const fromPosition=new THREE.Vector3(),fromQuaternion=new THREE.Quaternion(),endPosition=new THREE.Vector3(),endQuaternion=new THREE.Quaternion(),look=camera.clone();
   const visibility=new Map();

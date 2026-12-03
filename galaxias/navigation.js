@@ -53,12 +53,53 @@ document.addEventListener('keydown', event => {
     menuToggle.focus();
   }
 });
-planetMenu.querySelectorAll('[data-planet]').forEach(button => {
-  button.addEventListener('click', () => {
-    closePlanetMenu();
-    document.querySelector('#scene').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    window.dispatchEvent(new CustomEvent('open-planet', { detail: Number(button.dataset.planet) }));
+function navigateToPlanet(planet, satellite) {
+  closePlanetMenu();
+  document.querySelector('#scene').scrollIntoView({behavior:'smooth',block:'center'});
+  window.dispatchEvent(new CustomEvent('open-planet',{detail:{planet,satellite}}));
+}
+window.addEventListener('satellite-menus', event => {
+  planetMenu.querySelectorAll('[data-planet]').forEach(button => {
+    const planet=Number(button.dataset.planet);
+    const topics=event.detail[planet];
+    if(!topics)return;
+    const row=document.createElement('div');
+    row.className='planet-nav-row';
+    button.before(row);
+    const list=document.createElement('div');
+    list.className='satellite-menu';
+    list.setAttribute('aria-label',button.textContent+'卫星');
+    const toggle=document.createElement('button');
+    toggle.className='satellite-toggle';
+    toggle.textContent='›';
+    toggle.setAttribute('aria-label','展开'+button.querySelector('span').textContent+'卫星');
+    list.id='nav-satellites-'+planet;
+    toggle.setAttribute('aria-controls',list.id);
+    row.append(button,toggle,list);
+    function expand(open){
+      list.inert=!open;
+      row.classList.toggle('expanded',open);
+      toggle.setAttribute('aria-expanded',String(open));
+    }
+    expand(false);
+    row.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')expand(true);});
+    row.addEventListener('pointerleave',()=>expand(false));
+    row.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))expand(true);});
+    row.addEventListener('focusout',e=>{if(!row.contains(e.relatedTarget))expand(false);});
+    toggle.onclick=()=>expand(list.inert||matchMedia('(hover:hover)').matches);
+    topics.forEach((topic,index)=>{
+      const link=document.createElement('button');
+      const name=document.createElement('span'),subtitle=document.createElement('small');
+      name.textContent=topic.name;
+      subtitle.textContent=topic.name!==topic.title?topic.title+' · '+topic.subtitle:topic.subtitle||topic.hoverLabel.split('\n')[0];
+      link.append(name,subtitle);
+      link.onclick=()=>navigateToPlanet(planet,index);
+      list.append(link);
+    });
   });
+});
+planetMenu.querySelectorAll('[data-planet]').forEach(button=>{
+  button.onclick=()=>navigateToPlanet(Number(button.dataset.planet));
 });
 
 const modeButtons = [...document.querySelectorAll('[data-mode]')];

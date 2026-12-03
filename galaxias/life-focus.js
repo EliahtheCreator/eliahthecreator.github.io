@@ -1,11 +1,10 @@
-import { wheelUsedDuringPress } from './detail-interaction.js';
 import { renderExplorationContent } from './exploration-reader.js?v=1';
-import { createInternshipReader } from './internship-reader.js?v=4';
+import { createInternshipReader } from './internship-reader.js?v=5';
 import { createUranusSurface, createExplorationSurface, createIcyMoonSurface, createMoonSurface } from './planet-surface.js?v=7';
 import { internshipTopics, createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=7';
 import { universeMotion } from './universe-motion.js?v=2';
 import * as THREE from './three.module.js';
-import { createDrawingGallery } from './drawing-gallery.js?v=20';
+import { createDrawingGallery } from './drawing-gallery.js?v=21';
 import { createTravelGallery } from './travel-gallery.js?v=29';
 
 export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }) {
@@ -140,7 +139,7 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
   });
   sceneEl.addEventListener('pointerup',event=>{
     dragging=false;
-    if(wheelUsedDuringPress()||internshipReader?.active||activeGallery()||phase!=='focused'||event.target.closest('button,.internship-reader')||Math.hypot(event.clientX-dragStart.x,event.clientY-dragStart.y)>6)return;
+    if(internshipReader?.active||activeGallery()||phase!=='focused'||event.target.closest('button,.internship-reader')||Math.hypot(event.clientX-dragStart.x,event.clientY-dragStart.y)>6)return;
     const bounds=sceneEl.querySelector('canvas').getBoundingClientRect();
     pickPointer.set((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1);
     pickRay.setFromCamera(pickPointer,camera);
@@ -331,7 +330,10 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
     });
   }
   return {
-    enter,exit,update,
+    enter,exit,update,openSatellite,
+    get topics(){return satelliteTopics;},
+    get ready(){return phase==='focused'&&!internshipReader?.active&&!activeGallery();},
+    leaveSatellite(){if(internshipReader?.active)internshipReader.close();else activeGallery()?.exit();},
     get active(){return phase!=='overview';},
     rotate(dx,dy) {
       if(internshipReader?.active){internshipReader.rotate(dx,dy);return;}

@@ -811,9 +811,8 @@ html.day-mode .cursor-layer{filter:invert(1);}
 .life-focus-ui[data-system="internship"] .life-heading h3{font-size:21px;}
 .life-focus-ui[data-system="internship"] .life-satellite-note small{font-size:11px;letter-spacing:.025em;color:#eee;}
 
-/* Astra is the only full-color mode, including photographs and top-layer galleries. */
-html:not([data-theme-mode="astra"]){filter:grayscale(1);}
-html.day-mode:not([data-theme-mode="astra"]){filter:grayscale(1) invert(1);}
+/* Keep monochrome filtering off the cover's image layer. */
+html:not([data-theme-mode="astra"]) :is(.universe,.contact-section,.hero-content,.cover-gallery-controls){filter:grayscale(1);}
 html:not([data-theme-mode="astra"]) .travel-dialog{filter:grayscale(1);}
 html.day-mode:not([data-theme-mode="astra"]) .travel-dialog{filter:grayscale(1) invert(1);}
 

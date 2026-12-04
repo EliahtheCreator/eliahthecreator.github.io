@@ -1,7 +1,7 @@
 import { createEducationSurface } from './planet-surface.js?v=8';
 import { universeMotion, createMotionControl } from './universe-motion.js?v=2';
 import { createVenusSurfaces } from './venus-surface.js';
-import { createLifeFocus } from './life-focus.js?v=70';
+import { createLifeFocus } from './life-focus.js?v=71';
 import { createSky } from './sky.js?v=40';
 import * as THREE from './three.module.js';
 const sceneEl=document.querySelector('#scene'), canvas=document.querySelector('#galaxy'), labels=document.querySelector('#labels');
@@ -86,27 +86,44 @@ const corona = new THREE.Mesh(new THREE.PlaneGeometry(4.8,4.8), new THREE.Shader
 }));
 system.add(corona);
 // Soft, continuous radial falloff calculated per pixel, without a visible disc edge.
-const glowCanvas=document.createElement('canvas');glowCanvas.width=512;glowCanvas.height=512;
-const g=glowCanvas.getContext('2d'), pixels=g.createImageData(512,512);
-for(let y=0;y<512;y++)for(let x=0;x<512;x++){const dx=(x-255.5)/255.5,dy=(y-255.5)/255.5,r=Math.sqrt(dx*dx+dy*dy);const intensity=Math.max(0,Math.exp(-r*5.2)-Math.exp(-5.2));const k=(y*512+x)*4;pixels.data[k]=255;pixels.data[k+1]=255;pixels.data[k+2]=255;pixels.data[k+3]=Math.round(255*intensity*.48)}
-g.putImageData(pixels,0,0);const texture=new THREE.CanvasTexture(glowCanvas);texture.colorSpace=THREE.SRGBColorSpace;
-// A quiet, transparent atmosphere around the five primary planets only.
-const atmosphereCanvas=document.createElement('canvas');atmosphereCanvas.width=atmosphereCanvas.height=256;
-const atmosphereContext=atmosphereCanvas.getContext('2d'),atmospherePixels=atmosphereContext.createImageData(256,256);
-for(let y=0;y<256;y++)for(let x=0;x<256;x++){
-  const r=Math.hypot((x-127.5)/127.5,(y-127.5)/127.5),i=(y*256+x)*4;
-  const start=THREE.MathUtils.smoothstep(r,.30,.36),fade=1-THREE.MathUtils.smoothstep(r,.72,1);
-  const alpha=.14*Math.exp(-Math.pow((r-.36)/.19,2))*start*fade;
-  atmospherePixels.data[i]=atmospherePixels.data[i+1]=atmospherePixels.data[i+2]=255;atmospherePixels.data[i+3]=Math.round(alpha*255);
+// A thin shell follows the true spherical limb, including off-axis close-ups.
+const atmosphereGeometry=new THREE.SphereGeometry(1,64,48);
+function createAtmosphere(radius){
+  const material=new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{tint:{value:new THREE.Color()},hoverStrength:{value:0}},
+    vertexShader:`varying vec3 nView,eye,sunward;
+      void main(){
+        vec4 p=modelViewMatrix*vec4(position,1.);
+        nView=normalMatrix*normal;
+        eye=-p.xyz;
+        sunward=(viewMatrix*vec4(0.,0.,0.,1.)).xyz-p.xyz;
+        gl_Position=projectionMatrix*p;
+      }`,
+    fragmentShader:`uniform vec3 tint;uniform float hoverStrength;
+      varying vec3 nView,eye,sunward;
+      void main(){
+        vec3 n=normalize(nView);
+        float facing=max(0.,dot(n,normalize(eye)));
+        float lightSide=smoothstep(-.65,.82,dot(n,normalize(sunward)));
+        float core=exp(-pow((facing-.27)/.092,2.));
+        float haze=smoothstep(0.,.18,facing)*(1.-smoothstep(.22,.47,facing));
+        vec3 color=mix(tint,vec3(1.),core*.94);
+        float alpha=(core*.49+haze*.24)*mix(.18,1.,lightSide)*(1.+hoverStrength*.5);
+        gl_FragColor=vec4(color,alpha);
+      }`
+  });
+  const shell=new THREE.Mesh(atmosphereGeometry,material);
+  shell.name='planet-atmosphere';
+  shell.scale.setScalar(radius*1.038);
+  return shell;
 }
-atmosphereContext.putImageData(atmospherePixels,0,0);const atmosphereTexture=new THREE.CanvasTexture(atmosphereCanvas);atmosphereTexture.colorSpace=THREE.SRGBColorSpace;
 // Shared radii keep each planet centered on its visibly wider orbit.
 const orbitRadius = index => 1.95 + index * .78;
 for(let j=0;j<6;j++){let r=orbitRadius(j),pts=[];for(let i=0;i<=256;i++){let a=i*Math.PI*2/256;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}let orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x666666,transparent:true,opacity:.55}));system.add(orbit)}
 // Life, Keywords, Exploration, Internship, Education.
 const planetRadii = [.185, .215, .125, .26, .155];
-const planets=items.map((_,i)=>{let m=new THREE.Mesh(new THREE.SphereGeometry(planetRadii[i],32,24),new THREE.MeshStandardMaterial({color:0x888888,roughness:.8,emissive:0xffffff,emissiveIntensity:0}));system.add(m);let aura=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));aura.scale.set(planetRadii[i]*11.25,planetRadii[i]*11.25,1);m.add(aura);m.userData.aura=aura;
-const atmosphere=new THREE.Sprite(new THREE.SpriteMaterial({map:atmosphereTexture,transparent:true,opacity:.65,blending:THREE.AdditiveBlending,depthWrite:false}));atmosphere.name='planet-atmosphere';atmosphere.scale.set(planetRadii[i]*6,planetRadii[i]*6,1);m.add(atmosphere);m.userData.atmosphere=atmosphere;return m});
+const planets=items.map((_,i)=>{let m=new THREE.Mesh(new THREE.SphereGeometry(planetRadii[i],32,24),new THREE.MeshStandardMaterial({color:0x888888,roughness:.8,emissive:0xffffff,emissiveIntensity:0}));system.add(m);const atmosphere=createAtmosphere(planetRadii[i]);m.add(atmosphere);m.userData.atmosphere=atmosphere;return m});
 // Saturn-like rings around the Internship planet.
 const internshipPlanet = planets[3];
 const internshipRadius = planetRadii[3];
@@ -199,8 +216,8 @@ function updatePlanetMode() {
     if(index===4)material.color.set(0xffffff);
     if(index===0)material.color.set(astraMode ? 0xfff6e8 : 0xeeeeee);
     material.needsUpdate = true;
-    planet.userData.aura.material.color.set(astraMode ? astraPlanetColors[index] : 0xffffff);
-    planet.userData.atmosphere.material.color.set(astraMode?astraPlanetColors[index]:0xffffff).lerp(new THREE.Color(0xffffff),astraMode?.60:0);
+    const limbTint=index===2?0xf5cd80:astraPlanetColors[index];
+    planet.userData.atmosphere.material.uniforms.tint.value.set(astraMode?limbTint:0xffffff).lerp(new THREE.Color(0xffffff),.27);
   });
 }
 const captionTitles = ['Life', 'Keywords', 'Exploration', 'Internship', 'Education'];
@@ -314,8 +331,8 @@ planets.forEach((planet,index)=>{
   const radius=orbitRadius(index);
   planet.position.set(Math.cos(angle)*radius,0,Math.sin(angle)*radius);
 });
-if(!activeFocus()){camera.position.set(distance*Math.sin(yaw)*Math.cos(pitch),distance*Math.sin(pitch),distance*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(0,0,0);camera.rotateZ(-THREE.MathUtils.degToRad(9));}lifeFocus.update();internshipFocus.update();explorationFocus.update();navigatePending();const skyNow=performance.now(),skyCameraMoved=previousSkyQuaternion.angleTo(camera.quaternion)>.00001;if(skyCameraMoved)lastSkyMotion=skyNow;const skyMoving=skyNow-lastSkyMotion<180;if(skyDirty||skyMoving||skyNow-lastSkyRender>66){lastSkyRender=skyNow;renderSky(camera,sceneEl.clientHeight,(defaultDistance / distance) ** .10,skyMoving?.72:1);previousSkyQuaternion.copy(camera.quaternion);skyDirty=false;}planets.forEach((p,i)=>{p.material.emissiveIntensity+=((hover===i?.12:0)-p.material.emissiveIntensity)*.045;p.userData.aura.material.opacity+=((hover===i?.45:0)-p.userData.aura.material.opacity)*.045});internshipPlanet.getWorldPosition(saturnRing.material.uniforms.planetCenter.value);updateCaptions();renderer.render(scene,camera);if(hover!==displayed){displayed=hover;labels.innerHTML=hover<0?'':hover===4?'<div class="planet-label education-label">'+educationHTML+'</div>':`<div class="planet-label"><strong>${items[hover][0]}</strong><small>${items[hover][1]}</small><p>点击查看，探索更多关于我的故事。</p></div>`;if(hover>=0)requestAnimationFrame(()=>labels.firstElementChild?.classList.add('visible'))}if(hover>=0&&labels.firstElementChild){let pos=planets[hover].position.clone().project(camera),w=sceneEl.clientWidth,h=sceneEl.clientHeight;labels.firstElementChild.style.left=Math.min((pos.x+1)*w/2,w-(hover===4?290:220))+'px';labels.firstElementChild.style.top=((1-pos.y)*(h+Number(sceneEl.dataset.renderPad||0))/2-Number(sceneEl.dataset.renderPad||0))+'px'}}animate();
-function hit(e){if(activeFocus())return -1;let r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);let hits=ray.intersectObjects(planets);return hits.length?planets.indexOf(hits[0].object):-1}
+if(!activeFocus()){camera.position.set(distance*Math.sin(yaw)*Math.cos(pitch),distance*Math.sin(pitch),distance*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(0,0,0);camera.rotateZ(-THREE.MathUtils.degToRad(9));}lifeFocus.update();internshipFocus.update();explorationFocus.update();navigatePending();const skyNow=performance.now(),skyCameraMoved=previousSkyQuaternion.angleTo(camera.quaternion)>.00001;if(skyCameraMoved)lastSkyMotion=skyNow;const skyMoving=skyNow-lastSkyMotion<180;if(skyDirty||skyMoving||skyNow-lastSkyRender>66){lastSkyRender=skyNow;renderSky(camera,sceneEl.clientHeight,(defaultDistance / distance) ** .10,skyMoving?.72:1);previousSkyQuaternion.copy(camera.quaternion);skyDirty=false;}planets.forEach((p,i)=>{p.material.emissiveIntensity+=((hover===i?.12:0)-p.material.emissiveIntensity)*.045;const glow=p.userData.atmosphere.material.uniforms.hoverStrength;glow.value+=((hover===i?1:0)-glow.value)*.045});internshipPlanet.getWorldPosition(saturnRing.material.uniforms.planetCenter.value);updateCaptions();renderer.render(scene,camera);if(hover!==displayed){displayed=hover;labels.innerHTML=hover<0?'':hover===4?'<div class="planet-label education-label">'+educationHTML+'</div>':`<div class="planet-label"><strong>${items[hover][0]}</strong><small>${items[hover][1]}</small><p>点击查看，探索更多关于我的故事。</p></div>`;if(hover>=0)requestAnimationFrame(()=>labels.firstElementChild?.classList.add('visible'))}if(hover>=0&&labels.firstElementChild){let pos=planets[hover].position.clone().project(camera),w=sceneEl.clientWidth,h=sceneEl.clientHeight;labels.firstElementChild.style.left=Math.min((pos.x+1)*w/2,w-(hover===4?290:220))+'px';labels.firstElementChild.style.top=((1-pos.y)*(h+Number(sceneEl.dataset.renderPad||0))/2-Number(sceneEl.dataset.renderPad||0))+'px'}}animate();
+function hit(e){if(activeFocus())return -1;let r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);let hits=ray.intersectObjects(planets,false);return hits.length?planets.indexOf(hits[0].object):-1}
 sceneEl.addEventListener('pointerdown',e=>{if(e.target.closest('button,.internship-reader'))return;if(e.target.closest('.drawing-side-panel'))e.preventDefault();drag=true;moved=false;lastX=e.clientX;lastY=e.clientY;sceneEl.setPointerCapture(e.pointerId)});sceneEl.addEventListener('pointermove',e=>{if(drag){let dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>1)moved=true;if(activeFocus()){activeFocus().rotate(dx,dy);}else{yaw-=dx*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+dy*.008));}skyDirty=true;lastX=e.clientX;lastY=e.clientY}else hover=hit(e)});sceneEl.addEventListener('pointerup',e=>{if(drag&&!moved){let i=hit(e);if(i>=0)openDetail(i)}drag=false});sceneEl.addEventListener('pointerleave',()=>hover=-1);sceneEl.addEventListener('wheel',e=>{if(!e.shiftKey||e.target.closest('.internship-reader,.thinking-reader'))return;
 e.preventDefault();
 const now=performance.now();

@@ -1,4 +1,4 @@
-import { renderExplorationContent } from './exploration-reader.js?v=1';
+import { renderExplorationContent } from './exploration-reader.js?v=2';
 import { createInternshipReader } from './internship-reader.js?v=5';
 import { createUranusSurface, createExplorationSurface, createIcyMoonSurface, createMoonSurface } from './planet-surface.js?v=7';
 import { internshipTopics, createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=7';
@@ -168,8 +168,7 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
       planet.userData.detailedSubsystem=true;
       updateDetailedPrimary();planet.material=detailedMaterial;planet.geometry=detailedGeometry;
     }
-    savedView = { position: camera.position.clone(), quaternion: camera.quaternion.clone(), rotation: planet.quaternion.clone(), auraVisible: planet.userData.aura.visible };
-    planet.userData.aura.visible=false;
+    savedView = { position: camera.position.clone(), quaternion: camera.quaternion.clone(), rotation: planet.quaternion.clone() };
     originalVisibility.clear();
     lightIntensities.clear();
     system.children.filter(object=>object.isLight).forEach(light=>lightIntensities.set(light,light.intensity));
@@ -247,7 +246,6 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
           phase='overview';panel.hidden=true;
           sceneEl.classList.remove('life-focused');
           planet.quaternion.copy(savedView.rotation);
-          planet.userData.aura.visible=savedView.auraVisible;
           if(detailedPrimary){
             planet.material=planet.userData.originalSubsystemMaterial;
             planet.geometry=planet.userData.originalSubsystemGeometry;

@@ -1,4 +1,4 @@
-import { explorationContent } from './exploration-content.js?v=1';
+import { explorationContent } from './exploration-content.js?v=2';
 
 function inline(parent,text){
   const pattern=/(\[[^\]]+\]\([^\s)]+\)|`[^`]+`|\*\*[^*]+\*\*)/g;let start=0;
@@ -25,6 +25,24 @@ function markdown(article,text){
     const p=document.createElement('p'),chunk=[line];i++;while(i<lines.length&&lines[i].trim()&&!/^(?:#|```|\||[-*] |\d+\. )/.test(lines[i]))chunk.push(lines[i++]);inline(p,chunk.join('\n'));article.append(p);
   }
 }
+function bilingualArticle(article,doc){
+  const en=document.createElement('div'),zh=document.createElement('div');
+  markdown(en,doc.en);
+  markdown(zh,doc.text);
+  const english=Array.from(en.children),chinese=Array.from(zh.children);
+  article.replaceChildren();
+  const header=document.createElement('div');
+  header.className='exploration-pair exploration-languages';
+  header.innerHTML='<span lang="en">English</span><span lang="zh-CN">中文</span>';
+  article.append(header);
+  for(let i=0;i<Math.max(english.length,chinese.length);i++){
+    const row=document.createElement('div');
+    row.className='exploration-pair';
+    const left=english[i]||document.createElement('div'),right=chinese[i]||document.createElement('div');
+    left.lang='en';right.lang='zh-CN';
+    row.append(left,right);article.append(row);
+  }
+}
 export function renderExplorationContent(topic,ui){
   const content=explorationContent[topic.name];ui.dataset.reader='exploration';ui.setAttribute('aria-label',content.subtitle);
   ui.querySelector('.internship-entry-heading h3').textContent=content.subtitle;
@@ -34,7 +52,7 @@ export function renderExplorationContent(topic,ui){
   const tabs=document.createElement('div');tabs.className='exploration-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Agent应用');
   const links=document.createElement('div');links.className='exploration-doc-links';
   const article=document.createElement('article');article.className='exploration-markdown';article.id='exploration-'+topic.name;article.setAttribute('role','tabpanel');
-  function select(index){const doc=content.docs[index];Array.from(tabs.children).forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});links.replaceChildren();for(const [text,href,download]of [['查看原文 ↗',doc.source,false],['下载 Markdown',doc.download,true]]){const a=document.createElement('a');a.textContent=text;a.href=href;if(download)a.download='';else{a.target='_blank';a.rel='noopener noreferrer';}links.append(a);}markdown(article,doc.text);ui.scrollTop=0;}
+  function select(index){const doc=content.docs[index];Array.from(tabs.children).forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});links.replaceChildren();for(const [text,href,download]of [['查看原文 ↗',doc.source,false],['下载 Markdown',doc.download,true]]){const a=document.createElement('a');a.textContent=text;a.href=href;if(download)a.download='';else{a.target='_blank';a.rel='noopener noreferrer';}links.append(a);}bilingualArticle(article,doc);ui.scrollTop=0;}
   content.docs.forEach((doc,i)=>{const button=document.createElement('button');button.type='button';button.textContent=doc.title;button.setAttribute('role','tab');button.setAttribute('aria-controls',article.id);button.onclick=()=>select(i);button.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:-1)+content.docs.length)%content.docs.length;select(next);tabs.children[next].focus();}};tabs.append(button);});
   if(content.docs.length>1)body.append(tabs);body.append(links,article);select(0);
 }

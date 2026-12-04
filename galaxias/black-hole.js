@@ -58,6 +58,18 @@ export function createBlackHole(scene) {
                      +holeSample(detailUV+vec2(0.,texel.y))
                      +holeSample(detailUV-vec2(0.,texel.y)))*.25;
         source=max(vec3(0.),source+(source-average)*.65);
+        // At the two disc/arc crossings carry filament contrast through the flow,
+        // while the broad contour stays registered to the reference image.
+        float crossing=(1.-smoothstep(.075,.17,abs(abs(side)-.265)))
+                      *(1.-smoothstep(.060,.135,abs(height+.024)));
+        if(crossing>0.){
+          float baseHere=holeLuma(textureLod(image,uv,4.).rgb);
+          float baseThere=holeLuma(textureLod(image,detailUV,4.).rgb);
+          float fineHere=(originalLight+.035)/(baseHere+.035);
+          float fineThere=(holeLuma(source)+.035)/(baseThere+.035);
+          vec3 anchored=original*clamp(fineThere/fineHere,.74,1.35);
+          source=mix(source,anchored,crossing);
+        }
         float light=dot(source,vec3(.2126,.7152,.0722));
         vec3 hue=mix(vec3(light),mix(source,vec3(light),.24),astra);
         // A gentle highlight shoulder preserves fine filaments rather than clipping to white.

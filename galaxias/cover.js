@@ -1,4 +1,4 @@
-import { stageProgress } from './load-progress.js';
+import { stageProgress } from './load-progress.js?v=2';
 const coverSlides = [...document.querySelectorAll('.cover-slide')];
 const coverDots = [...document.querySelectorAll('[data-slide]')];
 const coverLocations = ['Florence, Italy', 'Siena, Italy', 'Rome, Italy'];

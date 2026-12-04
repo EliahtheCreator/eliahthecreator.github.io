@@ -857,3 +857,4 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
 @keyframes loader-orbit{to{transform:rotate(1turn)}}
 .load-readout{font-size:11px;color:#ddd;font-variant-numeric:tabular-nums;letter-spacing:.05em;}
 @media(prefers-reduced-motion:reduce){.loading-ring,.loading-ring b{animation:none;}}
+.galaxy-loader:not(.loader-visible) :is(.loading-ring,.loading-ring b){animation-play-state:paused;}

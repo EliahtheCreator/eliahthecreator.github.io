@@ -1,5 +1,5 @@
 import { createAtmosphere } from './planet-atmosphere.js';
-import { bindTouchCamera } from './touch-camera.js';
+import { bindTouchCamera } from './touch-camera.js?v=2';
 import { createEducationSurface } from './planet-surface.js?v=8';
 import { universeMotion, createMotionControl } from './universe-motion.js?v=2';
 import { createVenusSurfaces } from './venus-surface.js';

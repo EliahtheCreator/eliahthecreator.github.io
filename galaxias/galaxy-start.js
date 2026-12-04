@@ -1,4 +1,4 @@
-import { stageProgress } from './load-progress.js';
+import { stageProgress } from './load-progress.js?v=2';
 const scene=document.querySelector('#scene');
 const loader=scene.querySelector('.galaxy-loader');
 const progress=stageProgress(loader,['载入引擎','构建星系','绘制星空']);
@@ -14,7 +14,7 @@ async function load(){
   try {
     await import('./three.module.js');
     progress(1);
-    await import('./scene3d.js?v=143');
+    await import('./scene3d.js?v=144');
     progress(2);
     ready=true;
     window.removeEventListener('open-planet',queueDestination);

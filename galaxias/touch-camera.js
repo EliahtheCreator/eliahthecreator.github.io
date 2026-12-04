@@ -24,7 +24,7 @@ export function bindTouchCamera(canvas,scene,zoom,rotate){
       if(point.count===2){
         if(Math.abs(spread)>6&&Math.abs(spread)>Math.abs(dy)*1.1)mode='zoom';
         else if(Math.abs(dy)>6)mode='scroll';
-      }else if(Math.max(Math.abs(dx),Math.abs(dy))>6)mode=Math.abs(dy)>=Math.abs(dx)?'scroll':'rotate';
+      }else if(Math.max(Math.abs(dx),Math.abs(dy))>6)mode='rotate';
     }
     if(!mode)return;
     event.preventDefault();

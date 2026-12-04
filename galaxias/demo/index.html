@@ -1,7 +1,55 @@
-<!doctype html>
-<html lang="zh-CN" data-theme-mode="astra"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galaxias Demo · Mira</title><link rel="stylesheet" href="demo.css"></head>
-<body><main id="sky"><header><b>Galaxias Demo</b><label>模式 <select id="theme"><option value="astra">Astra*</option><option value="night">Luna</option><option value="day">Sol</option></select></label></header>
-<section class="intro"><h1>This is Mira.</h1><p>虚构人物演示 · 点击行星，探索她的作品与故事。</p></section>
-<div id="orbits" aria-label="Mira 的星系"><i class="sun"></i></div>
-<article hidden><button id="close" aria-label="关闭详情">×</button><h2></h2><p></p></article>
-<footer><span>拖动星空改变视角</span><button id="pause" aria-pressed="false">暂停运转</button></footer></main><script type="module" src="demo.js"></script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galaxias · Demo</title><link rel="stylesheet" href="../style.css?v=73"><link rel="stylesheet" href="../drawing-gallery.css?v=13"><link rel="stylesheet" href="../internship-reader.css?v=4"></head><body><header class="site-header">
+  <nav class="site-navigation" aria-label="主导航">
+    <a href="#top">首页</a>
+    <div class="galaxy-menu">
+      <button class="galaxy-menu-toggle" aria-expanded="false" aria-controls="planet-menu">Galaxias <span aria-hidden="true">⌄</span></button>
+      <div class="planet-menu" id="planet-menu" aria-hidden="true" inert>
+        <button data-planet="0"><span>Mira-1A · Life</span><small>我热爱的事</small></button>
+        <button data-planet="1"><span>Mira-2B · Keywords</span><small>我的关键词</small></button>
+        <button data-planet="2"><span>Mira-3C · Exploration</span><small>探索与积累</small></button>
+        <button data-planet="3"><span>Mira-4D · Internship</span><small>实习经历</small></button>
+        <button data-planet="4"><span>Mira-5E · Education</span><small>教育背景</small></button>
+      </div>
+    </div>
+    <a href="#contact">联系我</a>
+    <div class="theme-modes" role="group" aria-label="显示模式">
+      <button class="mode-button" data-mode="day" aria-pressed="false"><span class="mode-artwork"><span class="mode-icon sol-icon" aria-hidden="true"></span><small>白昼</small></span><span>Sol</span></button>
+      <button class="mode-button" data-mode="night" aria-pressed="true"><span class="mode-artwork"><span class="mode-icon luna-icon" aria-hidden="true"></span><small>夜间</small></span><span>Luna</span></button>
+      <button class="mode-button" data-mode="astra" aria-pressed="false"><span class="mode-artwork"><img class="mode-icon astra-icon" src="../assets/astra-star.webp" alt=""><small>繁星</small></span><span>Astra*</span></button>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="top">
+    <div class="cover-slides" aria-hidden="true">
+      <picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/venice-1.webp"><source media="(pointer: coarse)" srcset="assets/venice-1.webp"><img class="cover-slide active" src="assets/venice-1.webp" alt="" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 700px) and (orientation: portrait)" data-srcset="assets/venice-2.webp"><source media="(pointer: coarse)" data-srcset="assets/venice-2.webp"><img class="cover-slide" data-src="assets/venice-2.webp" alt=""></picture>
+      <picture><source media="(max-width: 700px) and (orientation: portrait)" data-srcset="assets/venice-3.webp"><source media="(pointer: coarse)" data-srcset="assets/venice-3.webp"><img class="cover-slide" data-src="assets/venice-3.webp" alt=""></picture>
+    </div>
+    <div class="galaxy-loader" role="status" aria-label="封面加载中"><div class="loading-orrery" aria-hidden="true"><i class="loading-core"></i><i class="loading-ring ring-1"><b></b></i><i class="loading-ring ring-2"><b></b></i><i class="loading-ring ring-3"><b></b></i></div><div class="load-readout"><span>封面加载中</span> <output>0%</output></div></div>
+    <div class="hero-content">
+      <h1>This is Mira.</h1>
+      <div class="hero-introduction">
+        <h2>在观察中，画出自己的宇宙。</h2>
+        <p lang="en">Galaxias is what I am.</p>
+      </div>
+      <a class="discover" href="#universe">
+        <span aria-hidden="true">↘</span>
+        <div>进入我的宇宙</div>
+      </a>
+    </div>
+    <div class="cover-gallery-controls" aria-label="切换封面照片">
+      <p class="cover-location" aria-live="polite">Campanile, Venice</p>
+      <div class="cover-gallery-navigation">
+        <button class="cover-previous" aria-label="上一张照片">←</button>
+        <div class="cover-dots">
+          <button aria-label="钟楼俯瞰" aria-pressed="true" data-slide="0"></button>
+          <button aria-label="威尼斯港" aria-pressed="false" data-slide="1"></button>
+          <button aria-label="小广场" aria-pressed="false" data-slide="2"></button>
+        </div>
+        <button class="cover-next" aria-label="下一张照片">→</button>
+      </div>
+    </div>
+
+  </section>
+<section class="universe" id="universe"><div class="intro"><h2 class="galaxy-title">探索<span lang="en">Galaxias</span>，更好地了解我</h2><div><span class="desktop-gesture">试试拖拽鼠标，或者按住Shift滚动滑轮？</span><span class="touch-gesture">单指拖动旋转，双指上下滑动翻页，双指开合缩放</span></div></div><div class="scene" id="scene"><div class="galaxy-loader" role="status" aria-label="星系加载中"><div class="loading-orrery" aria-hidden="true"><i class="loading-core"></i><i class="loading-ring ring-1"><b></b></i><i class="loading-ring ring-2"><b></b></i><i class="loading-ring ring-3"><b></b></i></div><div class="load-readout"><span>星系加载中</span> <output>0%</output></div></div><canvas id="galaxy" aria-label="可拖动的个人星系图"></canvas><div id="labels"></div><div class="zoom-controls"><input id="galaxy-zoom" type="range" min="0" max="1000" value="375" aria-label="星系缩放" disabled></div></div><div class="detail" id="detail" hidden><button id="close" aria-label="关闭">×</button><small id="detail-en"></small><h3 id="detail-title"></h3><div class="detail-body"><p>这里将展示你的相关内容，期待你的故事。</p></div></div></section><section class="contact-section" id="contact"><h2>联系我</h2><dl class="contact-methods"><div><dt>微信</dt><dd>Mira（虚构人物）</dd></div><div><dt>手机</dt><dd>—</dd></div><div><dt>邮箱</dt><dd><a href="mailto:studio@example.com">studio@example.com</a><small>工作</small><br><a href="mailto:mira@example.com">mira@example.com</a><small>个人</small></dd></div></dl></section></main><div class="cursor-dot"></div><div class="cursor-ring"></div><script type="module" src="navigation.js?v=12"></script><script type="module" src="cover.js?v=5"></script><script type="module" src="galaxy-start.js?v=12"></script></body></html>

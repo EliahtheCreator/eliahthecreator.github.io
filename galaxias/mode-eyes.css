@@ -5,3 +5,10 @@
   transform:translate(-50%,0);
   transition-delay:0s;
 }
+
+.moving-eye { transition:transform .65s cubic-bezier(.35,.05,.2,1); }
+[data-mode="day"] .moving-eye,
+[data-mode="night"][aria-pressed="true"] .moving-eye { transform:scaleY(0); }
+[data-mode="day"][aria-pressed="true"] .moving-eye,
+[data-mode="night"][aria-pressed="false"] .moving-eye { transform:scaleY(1); }
+@media(prefers-reduced-motion:reduce){.moving-eye{transition:none;}}

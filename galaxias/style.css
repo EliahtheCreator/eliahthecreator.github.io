@@ -895,3 +895,11 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
 .planet-label.solar-question{width:max-content;white-space:nowrap;max-width:calc(100vw - 24px);}
 
 .site-navigation .mode-button{touch-action:manipulation;}
+
+/* The loading graphic fades under the curtain before the scene is revealed. */
+#scene .galaxy-loader.revealing-scene::after{
+  content:"";position:absolute;inset:0;background:#000;
+  animation:scene-curtain-in .38s ease-in-out both;
+}
+html.day-mode #scene .galaxy-loader.revealing-scene::after{background:white;}
+@keyframes scene-curtain-in{from{opacity:0}to{opacity:1}}

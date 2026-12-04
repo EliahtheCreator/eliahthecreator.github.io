@@ -22,31 +22,13 @@ for (const [mode,face] of Object.entries(faces)) {
     <path d="${face.patch}" fill="#fff"/>
     <g fill="none" stroke="#343434" stroke-linecap="round"><path d="${face.lid}" stroke-width="1.35"/><path d="${face.lashes}" stroke-width=".65"/></g>
     <g class="moving-eye" style="transform-origin:0 ${face.seam}px" clip-path="url(#${clip})">
-      <image href="assets/sol-luna.webp" width="416" height="208"/>
+      <image href="${new URL('./assets/sol-luna.webp',import.meta.url).href}" width="416" height="208"/>
     </g>
   </svg>`;
-  const eye=icon.querySelector('.moving-eye');
-  const resting=mode==='day'?0:1;
-  const pose=value=>'scaleY('+value+')';
-  eye.style.transform=pose(resting);
-  let motion,timer;
-  function reset(){
-    clearTimeout(timer);
-    motion?.cancel();
-    button.classList.remove('show-eye-motion');
-  }
+  let timer;
   button.addEventListener('click',()=>{
-    reset();
+    clearTimeout(timer);
     button.classList.add('show-eye-motion');
-    motion=eye.animate([{transform:pose(resting)},{transform:pose(1-resting)}],{
-      duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:650,
-      easing:'cubic-bezier(.35,.05,.2,1)',fill:'forwards'
-    });
-    timer=setTimeout(()=>{
-      button.classList.remove('show-eye-motion');
-      if(!button.matches(':hover,:focus-visible'))reset();
-    },1300);
+    timer=setTimeout(()=>button.classList.remove('show-eye-motion'),1300);
   });
-  button.addEventListener('pointerleave',()=>{if(!button.classList.contains('show-eye-motion'))reset()});
-  button.addEventListener('blur',reset);
 }

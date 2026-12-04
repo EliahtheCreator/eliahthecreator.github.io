@@ -1,4 +1,4 @@
-import { stageProgress } from './load-progress.js?v=2';
+import { stageProgress } from './load-progress.js?v=3';
 const scene=document.querySelector('#scene');
 const loader=scene.querySelector('.galaxy-loader');
 const progress=stageProgress(loader,['载入引擎','构建星系','绘制星空']);

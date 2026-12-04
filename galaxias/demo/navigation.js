@@ -122,12 +122,7 @@ function applyTheme(mode) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   });
 }
-let savedMode = 'night';
-try {
-  const stored = localStorage.getItem('mira-demo-theme');
-  if (['day', 'night', 'astra'].includes(stored)) savedMode = stored;
-} catch {}
-applyTheme(savedMode);
+applyTheme('night');
 const astraGreeting = document.createElement('div');
 astraGreeting.className = 'astra-greeting';
 astraGreeting.setAttribute('role', 'status');
@@ -166,7 +161,6 @@ modeButtons.forEach(button => {
       if (activeThemeTransition && !reducedMotion) activeThemeTransition.ready.then(showAstraGreeting).catch(() => {});
       else showAstraGreeting();
     }
-    try { localStorage.setItem('mira-demo-theme', mode); } catch {}
   });
 });
 

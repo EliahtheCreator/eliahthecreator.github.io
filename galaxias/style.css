@@ -837,6 +837,23 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
 @media(prefers-reduced-motion:reduce){.satellite-menu{transition:none;}}
 
 .galaxy-loader{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#050505;pointer-events:none;}
-.galaxy-loader img{width:clamp(100px,22vw,170px);height:auto;}
+
 .galaxy-loader[hidden],.touch-gesture{display:none;}
 @media(pointer:coarse){.touch-gesture{display:inline;}.desktop-gesture{display:none;}.scene{touch-action:pan-y;}.scene #galaxy{touch-action:none;}.cursor-layer,.cursor-ring,.cursor-dot{display:none!important;}}
+
+.galaxy-loader{align-content:center;gap:14px;}
+.loading-orrery{position:relative;width:clamp(110px,22vw,168px);aspect-ratio:1;perspective:360px;transform-style:preserve-3d;}
+.loading-ring,.loading-core{position:absolute;inset:var(--inset);border:1px solid #eee;border-radius:50%;box-shadow:0 0 4px #fffa,inset 0 0 3px #fff6;}
+.loading-core{--inset:47%;background:transparent;}
+.loading-ring{transform-style:preserve-3d;animation:var(--spin) 4.8s ease-in-out infinite;}
+.loading-ring b{position:absolute;inset:0;animation:loader-orbit var(--period) linear infinite;}
+.loading-ring b::after{content:"";position:absolute;width:4px;height:4px;top:0;left:50%;transform:translate(-50%,-50%);border-radius:100%;background:white;box-shadow:0 0 4px white;}
+.ring-1{--inset:33%;--spin:inner-flip;--period:2.6s;}
+.ring-2{--inset:20%;--spin:middle-flip;--period:3.7s;}
+.ring-3{--inset:6%;--spin:outer-flip;--period:4.6s;}
+@keyframes inner-flip{from{transform:rotateX(22deg) rotate3d(1,.25,0,0turn)}48%,to{transform:rotateX(22deg) rotate3d(1,.25,0,1turn)}}
+@keyframes middle-flip{from{transform:rotateX(22deg) rotate3d(.2,1,0,0turn)}64%,to{transform:rotateX(22deg) rotate3d(.2,1,0,-1turn)}}
+@keyframes outer-flip{from{transform:rotateX(22deg) rotate3d(1,-.8,.2,0turn)}81%,to{transform:rotateX(22deg) rotate3d(1,-.8,.2,1turn)}}
+@keyframes loader-orbit{to{transform:rotate(1turn)}}
+.load-readout{font-size:11px;color:#ddd;font-variant-numeric:tabular-nums;letter-spacing:.05em;}
+@media(prefers-reduced-motion:reduce){.loading-ring,.loading-ring b{animation:none;}}

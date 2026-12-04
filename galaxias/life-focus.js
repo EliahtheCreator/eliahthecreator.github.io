@@ -1,6 +1,6 @@
 import { internshipTopics, explorationTopics, lifeTopics } from './satellite-topics.js';
 import { renderExplorationContent } from './exploration-reader.js?v=2';
-import { createInternshipReader } from './internship-reader.js?v=5';
+import { createInternshipReader } from './internship-reader.js?v=6';
 import { createUranusSurface, createExplorationSurface, createIcyMoonSurface, createMoonSurface } from './planet-surface.js?v=7';
 import { createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=8';
 import { universeMotion } from './universe-motion.js?v=2';
@@ -48,7 +48,21 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
   const satelliteRadii = internship?[.96,1.26,1.56,1.86]:exploration?[.50,.82]:[.46,.65,.85];
   let icyMoonSurfaces,satelliteSurfaces,primarySurfaces;
   function prepareSurfaces(){
-    if(!detailedPrimary||primarySurfaces)return;
+    if(isLife){
+      if(satellites[0].material.map)return;
+      const loader=new THREE.TextureLoader();
+      ['bragi','hermodr','huginn'].forEach((name,index)=>{
+        const moon=satellites[index],map=loader.load('assets/life/'+name+'.webp');
+        map.colorSpace=THREE.SRGBColorSpace;
+        moon.material.map=map;
+        moon.material.color.set(0xffffff);
+        moon.material.roughness=1;
+        moon.material.needsUpdate=true;
+      });
+      satellites[0].rotation.z=-.29;
+      return;
+    }
+    if(primarySurfaces)return;
     if(internship){
       satelliteSurfaces=createInternshipSurfaces();
       primarySurfaces=createUranusSurface();
@@ -284,7 +298,7 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
         satellite.material.color.set(0xffffff);satellite.material.roughness=1.;
         if(index===1){const map=icyMoonSurfaces[astra?0:1];if(satellite.material.map!==map){satellite.material.map=map;satellite.material.needsUpdate=true;}}
       }
-      else satellite.material.color.set(astra ? [0xb8d8df,0xd9bfb0,0xa8b9c9][index] : 0x999999);
+
     });
     lifeSystem.updateMatrixWorld(true);
     if(internshipReader?.active){internshipReader.update();return;}

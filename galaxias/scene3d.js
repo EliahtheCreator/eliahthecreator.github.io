@@ -1,8 +1,9 @@
+import { createAtmosphere } from './planet-atmosphere.js';
 import { bindTouchCamera } from './touch-camera.js';
 import { createEducationSurface } from './planet-surface.js?v=8';
 import { universeMotion, createMotionControl } from './universe-motion.js?v=2';
 import { createVenusSurfaces } from './venus-surface.js';
-import { createLifeFocus } from './life-focus.js?v=72';
+import { createLifeFocus } from './life-focus.js?v=73';
 import { createSky } from './sky.js?v=40';
 import * as THREE from './three.module.js';
 const sceneEl=document.querySelector('#scene'), canvas=document.querySelector('#galaxy'), labels=document.querySelector('#labels');
@@ -87,39 +88,6 @@ const corona = new THREE.Mesh(new THREE.PlaneGeometry(4.8,4.8), new THREE.Shader
     }`
 }));
 system.add(corona);
-// Soft, continuous radial falloff calculated per pixel, without a visible disc edge.
-// A thin shell follows the true spherical limb, including off-axis close-ups.
-const atmosphereGeometry=new THREE.SphereGeometry(1,64,48);
-function createAtmosphere(radius){
-  const material=new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-    uniforms:{tint:{value:new THREE.Color()},hoverStrength:{value:0}},
-    vertexShader:`varying vec3 nView,eye,sunward;
-      void main(){
-        vec4 p=modelViewMatrix*vec4(position,1.);
-        nView=normalMatrix*normal;
-        eye=-p.xyz;
-        sunward=(viewMatrix*vec4(0.,0.,0.,1.)).xyz-p.xyz;
-        gl_Position=projectionMatrix*p;
-      }`,
-    fragmentShader:`uniform vec3 tint;uniform float hoverStrength;
-      varying vec3 nView,eye,sunward;
-      void main(){
-        vec3 n=normalize(nView);
-        float facing=max(0.,dot(n,normalize(eye)));
-        float lightSide=smoothstep(-.65,.82,dot(n,normalize(sunward)));
-        float core=exp(-pow((facing-.27)/.092,2.));
-        float haze=smoothstep(0.,.18,facing)*(1.-smoothstep(.22,.47,facing));
-        vec3 color=mix(tint,vec3(1.),core*.94);
-        float alpha=(core*.49+haze*.24)*mix(.18,1.,lightSide)*(1.+hoverStrength*.5);
-        gl_FragColor=vec4(color,alpha);
-      }`
-  });
-  const shell=new THREE.Mesh(atmosphereGeometry,material);
-  shell.name='planet-atmosphere';
-  shell.scale.setScalar(radius*1.038);
-  return shell;
-}
 // Shared radii keep each planet centered on its visibly wider orbit.
 const orbitRadius = index => 1.95 + index * .78;
 for(let j=0;j<6;j++){let r=orbitRadius(j),pts=[];for(let i=0;i<=256;i++){let a=i*Math.PI*2/256;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}let orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x666666,transparent:true,opacity:.55}));system.add(orbit)}

@@ -1,3 +1,4 @@
+import { createAtmosphere } from './planet-atmosphere.js';
 import { bindDetailExit, revealDetailPanel } from './detail-interaction.js?v=2';
 import * as THREE from './three.module.js';
 import { internshipExperiences } from './internship-experiences.js?v=2';
@@ -10,6 +11,10 @@ export function createInternshipReader({sceneEl,camera,planet,lifeSystem,satelli
   let phase='closed',index=0,yaw=0,pitch=0,distance=1,start=0;
   const fromPosition=new THREE.Vector3(),fromQuaternion=new THREE.Quaternion(),endPosition=new THREE.Vector3(),endQuaternion=new THREE.Quaternion(),look=camera.clone();
   const visibility=new Map();
+  // The reader shows one close-up at a time, so reuse one shell for its satellites.
+  const limb=createAtmosphere(1);
+  const rimColors={Artificial:0xa9a8a1,Methodology:0xc5ad89,Tripo:0xe3c141};
+  const white=new THREE.Color(0xffffff);
   function destination(){
     const satellite=satellites[index],center=satellite.getWorldPosition(new THREE.Vector3());
     const direction=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
@@ -19,7 +24,7 @@ export function createInternshipReader({sceneEl,camera,planet,lifeSystem,satelli
     endPosition.copy(target).addScaledVector(direction,distance);look.position.copy(endPosition);look.lookAt(target);endQuaternion.copy(look.quaternion);
   }
   function transition(next){phase=next;start=performance.now();fromPosition.copy(camera.position);fromQuaternion.copy(camera.quaternion);}
-  function close(){if(phase==='closed'||phase==='closing')return;ui.hidden=true;label.hidden=true;transition('closing');visibility.forEach((visible,o)=>o.visible=visible);}
+  function close(){if(phase==='closed'||phase==='closing')return;limb.removeFromParent();ui.hidden=true;label.hidden=true;transition('closing');visibility.forEach((visible,o)=>o.visible=visible);}
   ui.querySelector('button').onclick=close;
   bindDetailExit(sceneEl,()=>phase==='opening'||phase==='open',close);
   return{
@@ -37,6 +42,10 @@ export function createInternshipReader({sceneEl,camera,planet,lifeSystem,satelli
       label.querySelector('strong').textContent=topics[i].name;label.querySelector('small').textContent=topics[i].note||'';
       visibility.clear();[planet,...lifeSystem.children].forEach(o=>visibility.set(o,o.visible));
       planet.visible=false;lifeSystem.children.forEach(o=>o.visible=o===satellites[i]);
+      const moon=satellites[i],topic=topics[i];
+      limb.scale.setScalar(moon.geometry.parameters.radius*1.038);
+      limb.material.uniforms.tint.value.set(rimColors[topic.name]??topic.color??0xffffff).lerp(white,.27);
+      moon.add(limb);
       const offset=camera.position.clone().sub(satellites[i].getWorldPosition(new THREE.Vector3())).normalize();yaw=Math.atan2(offset.x,offset.z);pitch=Math.asin(THREE.MathUtils.clamp(offset.y,-1,1));
       distance=satellites[i].geometry.parameters.radius/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*.30);
       ui.scrollTop=0;ui.hidden=false;label.hidden=false;sceneEl.classList.add('internship-reading');transition('opening');

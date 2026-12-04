@@ -1,3 +1,4 @@
+import { stageProgress } from './load-progress.js';
 const coverSlides = [...document.querySelectorAll('.cover-slide')];
 const coverDots = [...document.querySelectorAll('[data-slide]')];
 const coverLocations = ['Florence, Italy', 'Siena, Italy', 'Rome, Italy'];
@@ -5,7 +6,11 @@ let selectedCover = 0;
 let coverRequest = 0;
 
 const coverLoader=document.querySelector('.hero .galaxy-loader');
-coverSlides[0].decode().catch(()=>{}).finally(()=>coverLoader.remove());
+const coverProgress=stageProgress(coverLoader,['读取封面','显示照片']);
+const firstCover=coverSlides[0];
+if(firstCover.complete)coverProgress(1);
+else firstCover.addEventListener('load',()=>coverProgress(1),{once:true});
+firstCover.decode().then(()=>coverProgress(2),()=>coverLoader.remove());
 
 async function selectCover(index) {
   selectedCover = (index + coverSlides.length) % coverSlides.length;

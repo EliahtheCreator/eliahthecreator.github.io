@@ -1,5 +1,7 @@
+import { stageProgress } from './load-progress.js';
 const scene=document.querySelector('#scene');
 const loader=scene.querySelector('.galaxy-loader');
+const progress=stageProgress(loader,['载入引擎','构建星系','绘制星空']);
 let loading, ready=false, destination;
 function queueDestination(event){
   if(ready)return;
@@ -10,7 +12,10 @@ function queueDestination(event){
 window.addEventListener('open-planet',queueDestination);
 async function load(){
   try {
-    await import('./scene3d.js?v=142');
+    await import('./three.module.js');
+    progress(1);
+    await import('./scene3d.js?v=143');
+    progress(2);
     ready=true;
     window.removeEventListener('open-planet',queueDestination);
     if(destination!==undefined)window.dispatchEvent(new CustomEvent('open-planet',{detail:destination}));
@@ -20,7 +25,7 @@ async function load(){
   }
 }
 function start(){return loading??=load();}
-scene.addEventListener('galaxy-first-frame',()=>loader.remove(),{once:true});
+scene.addEventListener('galaxy-first-frame',()=>progress(3),{once:true});
 const near=new IntersectionObserver(entries=>{
   if(entries.some(entry=>entry.isIntersecting)){near.disconnect();start();}
 },{rootMargin:'100px 0px'});

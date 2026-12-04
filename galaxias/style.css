@@ -360,7 +360,13 @@ html.day-mode .cover-slide { filter: invert(1); }
   transform: translate(-50%, -8px) scale(.9);
   transition: opacity .25s ease, transform .25s ease, visibility .25s;
 }
-.mode-button:hover .mode-icon,
+@media (hover:hover) and (pointer:fine) {
+  .mode-button:hover .mode-icon {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+}
 .mode-button:focus-visible .mode-icon {
   opacity: 1;
   visibility: visible;
@@ -467,7 +473,13 @@ html.day-mode .mode-button .mode-icon {
   transform: none;
   transition: none;
 }
-.mode-button:hover .mode-artwork,
+@media (hover:hover) and (pointer:fine) {
+  .mode-button:hover .mode-artwork {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+}
 .mode-button:focus-visible .mode-artwork {
   opacity: 1;
   visibility: visible;
@@ -868,3 +880,5 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
 }
 
 .planet-label.solar-question{width:max-content;white-space:nowrap;max-width:calc(100vw - 24px);}
+
+.site-navigation .mode-button{touch-action:manipulation;}

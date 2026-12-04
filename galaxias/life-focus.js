@@ -1,11 +1,11 @@
 import { keywordTopics, internshipTopics, explorationTopics, lifeTopics } from './satellite-topics.js?v=2';
 import { renderExplorationContent } from './exploration-reader.js?v=2';
-import { createInternshipReader } from './internship-reader.js?v=6';
+import { createInternshipReader } from './internship-reader.js?v=7';
 import { createUranusSurface, createExplorationSurface, createIcyMoonSurface, createMoonSurface } from './planet-surface.js?v=7';
 import { createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=8';
 import { universeMotion } from './universe-motion.js?v=2';
 import * as THREE from './three.module.js';
-import { createDrawingGallery } from './drawing-gallery.js?v=22';
+import { createDrawingGallery } from './drawing-gallery.js?v=23';
 import { createTravelGallery } from './travel-gallery.js?v=29';
 
 export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }) {

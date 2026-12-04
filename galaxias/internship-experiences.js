@@ -40,11 +40,11 @@ export const internshipExperiences={
   "ISpark": {
     "title": "ISpark｜HRBP（现任）",
     "en": [
-      "I currently serve as an HRBP at ISpark, a world model startup, where I am responsible for the full-module work of the team's human resources. During this period, I have jumped out of the single recruitment module and learned the work of more other human resources modules.",
+      "I currently work as a full-time HRBP at ISpark, a world model startup focused on the creation of virtual worlds. During this period, I have jumped out of the single recruitment module and learned the work of more other human resources modules.",
       "At present, I am focusing on organizational observation and diagnosis, and on the exploration of providing solutions for the efficient operation of the organization. I very much hope to communicate with partners who like thinking and are interested in AI, especially in world models!"
     ],
     "zh": [
-      "我现在在一家世界模型初创公司 ISpark 担任 HRBP，负责团队人力资源的全模块工作。在此期间我跳出了单一的招聘模块，学到了更多其他的人力资源模块的工作。",
+      "我现在在ISpark（专注于虚拟世界创造的世界模型初创公司）担任全职HRBP。在此期间我跳出了单一的招聘模块，学到了更多其他的人力资源模块的工作。",
       "目前正在专注于组织观察与诊断、并为组织高效运转提供解决方案的探索。我很希望能与喜欢思考、对 AI 尤其是世界模型感兴趣的伙伴交流！"
     ]
   },

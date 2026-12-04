@@ -1,5 +1,5 @@
 import { createThinkingReader } from './thinking-reader.js?v=2';
-import { careerReflection } from './career-reflection.js';
+import { careerReflection } from './career-reflection.js?v=2';
 import { bindDetailExit, revealDetailPanel } from './detail-interaction.js?v=2';
 import * as THREE from './three.module.js';
 const drawingWorks=[{title:'no title',zh:'',src:'assets/drawing/work-1.jpg'},{title:'Tears of Steel',zh:'钢铁之泪',src:'assets/drawing/work-2.jpg'},{title:'Embrace my heart',zh:'天空拥抱我破碎的心灵',src:'assets/drawing/work-3.jpg'}];

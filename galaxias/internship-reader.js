@@ -1,7 +1,7 @@
 import { createAtmosphere } from './planet-atmosphere.js';
 import { bindDetailExit, revealDetailPanel } from './detail-interaction.js?v=2';
 import * as THREE from './three.module.js';
-import { internshipExperiences } from './internship-experiences.js?v=2';
+import { internshipExperiences } from './internship-experiences.js?v=3';
 
 export function createInternshipReader({sceneEl,camera,planet,lifeSystem,satellites,topics,getReturnView,renderContent=null}){
   const ui=document.createElement('section');ui.className='internship-reader';ui.hidden=true;ui.setAttribute('aria-label','实习经历');ui.dataset.reader='internship';

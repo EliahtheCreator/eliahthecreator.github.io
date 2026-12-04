@@ -289,11 +289,18 @@ function navigatePending(){
     openDetail(planet);
   }
 }
+const zoomSlider=document.querySelector('#galaxy-zoom');
+const nearest=.9,farthest=25,zoomSpan=Math.log(farthest/nearest);
+function syncZoomSlider(){
+  zoomSlider.value=String(Math.round(1000*Math.log(farthest/distance)/zoomSpan));
+  zoomSlider.setAttribute('aria-valuetext',(defaultDistance/distance).toFixed(2)+' 倍');
+}
 function zoomBy(delta) {
   if(activeFocus()){activeFocus().zoom(delta*100);return;}
-  const nextDistance = THREE.MathUtils.clamp(distance * Math.exp(delta / 12), .9, 25);
+  const nextDistance = THREE.MathUtils.clamp(distance * Math.exp(delta / 12), nearest, farthest);
   if (nextDistance === distance) return;
   distance = nextDistance;
+  syncZoomSlider();
   skyDirty = true;
 }
 let educationPinned=false;
@@ -338,7 +345,19 @@ if(now-lastExitWheel<180){lastExitWheel=now;return;}
 const unit=e.deltaMode===1?16:e.deltaMode===2?sceneEl.clientHeight:1;
 const amount=THREE.MathUtils.clamp((e.deltaY||e.deltaX)*unit*.01,-6,6);
 if(Math.sign(amount)!==Math.sign(wheelBalance))wheelBalance=0;
-wheelBalance=THREE.MathUtils.clamp(wheelBalance+amount,-18,18)},{passive:false});document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>zoomBy(-Number(b.dataset.zoom)*10));
+wheelBalance=THREE.MathUtils.clamp(wheelBalance+amount,-18,18)},{passive:false});
+syncZoomSlider();
+zoomSlider.disabled=false;
+zoomSlider.addEventListener('input',()=>{
+  wheelBalance=0;
+  distance=farthest*Math.exp(-Number(zoomSlider.value)*zoomSpan/1000);
+  syncZoomSlider();
+  skyDirty=true;
+});
+for(const type of ['pointerdown','pointermove','pointerup']){
+  zoomSlider.addEventListener(type,event=>event.stopPropagation());
+}
+
 function openDetail(i,pointerType){
   educationPinned=false;
   if(i===planets.length){

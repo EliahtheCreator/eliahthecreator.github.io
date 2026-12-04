@@ -3,7 +3,10 @@
 /* Monochrome universe */
 body{background:#050505;color:#f2f2f2;cursor:none}a,button,.scene{cursor:none!important}.brand span,h1 span,.intro h2 span{color:#ddd}.eyebrow span,.hero-content>p,.portrait-inner,.portrait-inner small,.intro>div,.hint,.mobile-links button,footer,.detail p{color:#aaa}.portrait-inner{background:linear-gradient(145deg,#ffffff16,#080808aa)}.universe{background:radial-gradient(ellipse at 50% 50%,#1b1b1b 0,#050505 60%)}.detail{background:#151515ed;border-color:#777}.detail small,.intro>p{color:#bbb}.planet-label{transform:translate(24px,-50%);width:190px;white-space:normal;padding:16px 19px;border:1px solid #ffffff45;background:#101010e8;box-shadow:0 12px 35px #0008;text-shadow:none;transition:opacity .4s,transform .4s;opacity:0}.planet-label.visible{opacity:1;transform:translate(18px,-50%)}.planet-label small{color:#aaa}.planet-label p{font-size:11px;line-height:1.7;color:#aaa;margin:10px 0 0;letter-spacing:0}.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}.cursor-dot{width:5px;height:5px;background:white;box-shadow:0 0 4px #fff,0 0 10px #ffffffa6,0 0 18px #ffffff40}.cursor-ring{width:30px;height:30px;border:1px solid #ffffff9c;transition:width .25s,height .25s,background .25s}.cursor-ring.active{width:48px;height:48px;background:#ffffff16}@media(pointer:coarse){body,a,button,.scene{cursor:auto!important}.cursor-dot,.cursor-ring{display:none}}
 
-.zoom-controls{position:absolute;right:2%;bottom:20px;display:flex;gap:8px}.zoom-controls button{width:36px;height:36px;border:1px solid #ffffff55;border-radius:50%;background:#111b;color:#eee;font-size:20px}.zoom-controls button:hover{background:#ffffff28}@media(max-width:700px){.zoom-controls{bottom:55px}.hint{font-size:9px}}
+.zoom-controls{position:absolute;right:2%;bottom:20px;display:flex;gap:8px}.zoom-controls{z-index:4;align-items:center;}
+#galaxy-zoom{width:clamp(108px,15vw,184px);height:36px;margin:0;accent-color:#dedede;cursor:ew-resize;touch-action:none;}
+.life-focused .zoom-controls{visibility:hidden;}
+@media(max-width:700px){.zoom-controls{bottom:55px}.hint{font-size:9px}}
 
 .scene canvas{position:relative}
 /* Low-contrast monochrome nebula behind the interactive scene. */

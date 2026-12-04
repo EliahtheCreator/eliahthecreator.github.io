@@ -3,7 +3,7 @@ import { bindTouchCamera } from './touch-camera.js?v=2';
 import { createEducationSurface } from './planet-surface.js?v=8';
 import { universeMotion, createMotionControl } from './universe-motion.js?v=2';
 import { createVenusSurfaces } from './venus-surface.js';
-import { createLifeFocus } from './life-focus.js?v=79';
+import { createLifeFocus } from './life-focus.js?v=80';
 import { createSky } from './sky.js?v=43';
 import * as THREE from './three.module.js';
 const sceneEl=document.querySelector('#scene'), canvas=document.querySelector('#galaxy'), labels=document.querySelector('#labels');
@@ -92,7 +92,7 @@ const corona = new THREE.Mesh(new THREE.PlaneGeometry(4.8,4.8), new THREE.Shader
 system.add(corona);
 // Shared radii keep each planet centered on its visibly wider orbit.
 const orbitRadius = index => 1.95 + index * .78;
-for(let j=0;j<6;j++){let r=orbitRadius(j),pts=[];for(let i=0;i<=256;i++){let a=i*Math.PI*2/256;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}let orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x666666,transparent:true,opacity:.55}));system.add(orbit)}
+for(let j=0;j<items.length;j++){let r=orbitRadius(j),pts=[];for(let i=0;i<=256;i++){let a=i*Math.PI*2/256;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}let orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x666666,transparent:true,opacity:.55}));system.add(orbit)}
 // Life, Keywords, Exploration, Internship, Education.
 const planetRadii = [.185, .215, .125, .26, .155];
 const planets=items.map((_,i)=>{let m=new THREE.Mesh(new THREE.SphereGeometry(planetRadii[i],32,24),new THREE.MeshStandardMaterial({color:0x888888,roughness:.8,emissive:0xffffff,emissiveIntensity:0}));system.add(m);const atmosphere=createAtmosphere(planetRadii[i]);m.add(atmosphere);m.userData.atmosphere=atmosphere;return m});

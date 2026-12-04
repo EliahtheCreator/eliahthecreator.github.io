@@ -276,7 +276,7 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
         light.intensity=THREE.MathUtils.lerp(intensity*.12,intensity,offset);
       });
       camera.setViewOffset(sceneEl.clientWidth,sceneEl.clientHeight,0,Math.min(30,sceneEl.clientHeight*.045)*offset-Number(sceneEl.dataset.renderPad||0),sceneEl.clientWidth,sceneEl.clientHeight+Number(sceneEl.dataset.renderPad||0));
-      if(phase==='entering' && progress>.45) system.children.forEach(object=>{object.visible=object===planet||object===lifeSystem||object.isLight;});
+      if(phase==='entering' && progress>.45) system.children.forEach(object=>{object.visible=object===planet||object===lifeSystem||object.isLight===true;});
       if(progress===1) {
         if(phase==='entering') { phase='focused'; panel.classList.add('ready'); }
         else {

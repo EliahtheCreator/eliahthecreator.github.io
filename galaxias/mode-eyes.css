@@ -1,0 +1,7 @@
+.mode-icon svg { display:block; }
+.mode-button.show-eye-motion .mode-artwork {
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+  transition-delay:0s;
+}

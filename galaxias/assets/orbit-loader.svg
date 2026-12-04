@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 140 140" fill="none">
+<style>
+.outer,.middle,.inner,.moon{transform-origin:0 0;animation-duration:4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.inner{animation-name:first}.middle{animation-name:second}.outer{animation-name:third}.moon{animation:orbit 3.3s linear infinite}.middle .moon{animation-direction:reverse;animation-duration:4.3s}.outer .moon{animation-duration:5s}
+@keyframes first{0%{transform:rotate(0)}42%,100%{transform:rotate(360deg)}}
+@keyframes second{0%{transform:rotate(0)}60%,100%{transform:rotate(-360deg)}}
+@keyframes third{0%{transform:rotate(0)}78%,100%{transform:rotate(360deg)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){g{animation:none!important}}
+</style>
+<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".9"/></filter>
+<g id="system" stroke="#fff" stroke-width=".85">
+<circle r="2.6" fill="#fff"/>
+<g class="inner"><g transform="scale(1 .78)"><circle r="18"/><g class="moon"><circle cx="18" r="2" fill="white"/></g></g></g>
+<g class="middle"><g transform="scale(1 .78)"><circle r="34"/><g class="moon"><circle cx="34" r="2" fill="white"/></g></g></g>
+<g class="outer"><g transform="scale(1 .78)"><circle r="52"/><g class="moon"><circle cx="52" r="2" fill="white"/></g></g></g>
+</g></defs><use href="#system" filter="url(#glow)" opacity=".7"/><use href="#system"/></svg>

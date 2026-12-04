@@ -1,7 +1,8 @@
+import { internshipTopics, explorationTopics, lifeTopics } from './satellite-topics.js';
 import { renderExplorationContent } from './exploration-reader.js?v=2';
 import { createInternshipReader } from './internship-reader.js?v=5';
 import { createUranusSurface, createExplorationSurface, createIcyMoonSurface, createMoonSurface } from './planet-surface.js?v=7';
-import { internshipTopics, createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=7';
+import { createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=8';
 import { universeMotion } from './universe-motion.js?v=2';
 import * as THREE from './three.module.js';
 import { createDrawingGallery } from './drawing-gallery.js?v=21';
@@ -45,10 +46,23 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
   lifeSystem.visible = false;
   system.add(lifeSystem);
   const satelliteRadii = internship?[.96,1.26,1.56,1.86]:exploration?[.50,.82]:[.46,.65,.85];
-  const moonSurface=exploration?createMoonSurface():null;
-  const icyMoonSurfaces=exploration?createIcyMoonSurface():null;
-  const satelliteSurfaces=internship?createInternshipSurfaces():null;
-  const primarySurfaces=internship?createUranusSurface():exploration?createExplorationSurface():null;
+  let icyMoonSurfaces,satelliteSurfaces,primarySurfaces;
+  function prepareSurfaces(){
+    if(!detailedPrimary||primarySurfaces)return;
+    if(internship){
+      satelliteSurfaces=createInternshipSurfaces();
+      primarySurfaces=createUranusSurface();
+    }else{
+      const moon=satellites[0],surface=createMoonSurface();
+      moon.geometry.dispose();
+      moon.geometry=new THREE.SphereGeometry(satelliteTopics[0].radius,96,64);
+      surface.apply(moon.geometry);
+      moon.material.map=surface.map;moon.material.bumpMap=surface.bumpMap;
+      moon.material.bumpScale=satelliteTopics[0].radius*.075;
+      icyMoonSurfaces=createIcyMoonSurface();
+      primarySurfaces=createExplorationSurface();
+    }
+  }
   const detailedMaterial=detailedPrimary?planet.material.clone():null;
   const detailedGeometry=detailedPrimary?new THREE.SphereGeometry(planet.geometry.parameters.radius,96,64):null;
   function updateDetailedPrimary(){
@@ -59,22 +73,11 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
     detailedMaterial.color.set(0xffffff);detailedMaterial.roughness=1.;detailedMaterial.metalness=0;
     detailedMaterial.emissive.set(0xffffff);detailedMaterial.emissiveMap=map;detailedMaterial.emissiveIntensity=exploration?.015:.045;
   }
-  const satelliteTopics = internship?internshipTopics:exploration?[
-    {title:'Artificial',subtitle:'Agent应用探索',name:'Artificial',radius:.043},
-    {title:'Methodology',subtitle:'招聘方法论沉淀',name:'Methodology',radius:.035}
-  ]:[
-    { title: 'Drawing', subtitle: '绘画', name: 'Bragi-1A' },
-    { title: 'Travel', subtitle: '旅行', name: 'Hermóðr-1A' },
-    { title: 'Thinking', subtitle: '思考', name: 'Huginn-1A' }
-  ];
+  const satelliteTopics=internship?internshipTopics:exploration?explorationTopics:lifeTopics;
   const satellites = satelliteRadii.map((radius,index)=>{
     const material = new THREE.MeshStandardMaterial({color:0xc9c2ad,roughness:.8});
     const satellite = new THREE.Mesh(new THREE.SphereGeometry(!isLife?satelliteTopics[index].radius:.027+index*.005,32,24),material);
     satellite.name=satelliteTopics[index].name;
-    if(exploration&&index===0){
-      satellite.geometry.dispose();satellite.geometry=new THREE.SphereGeometry(satelliteTopics[index].radius,96,64);moonSurface.apply(satellite.geometry);
-      satellite.material.map=moonSurface.map;satellite.material.bumpMap=moonSurface.bumpMap;satellite.material.bumpScale=satelliteTopics[index].radius*.075;
-    }
     if(internship&&satelliteTopics[index].ring)addKlingRing(satellite);
     lifeSystem.add(satellite);
     const points=[];
@@ -86,7 +89,7 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
       new THREE.LineBasicMaterial({color:0xaaaaaa,transparent:true,opacity:.28})));
     return satellite;
   });
-  const travelGallery = isLife?createTravelGallery():null;
+  let travelGallery;
   const returnCamera=camera.clone();
   function getReturnView(){returnCamera.position.copy(planet.position).addScaledVector(viewDirection,viewingDistance);returnCamera.lookAt(planet.position);return returnCamera;}
   const internshipReader=!isLife?createInternshipReader({sceneEl,camera,planet,lifeSystem,satellites,topics:satelliteTopics,getReturnView,renderContent:exploration?renderExplorationContent:null}):null;
@@ -98,7 +101,7 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
     if(phase!=='focused')return;
     if(!isLife){detail.hidden=true;internshipReader.open(index);return;}
     if(isLife&&index===0){detail.hidden=true;drawingGallery.open();return;}
-    if(isLife&&index===1){detail.hidden=true;travelGallery.open();return;}
+    if(isLife&&index===1){detail.hidden=true;(travelGallery??=createTravelGallery()).open();return;}
     if(isLife&&index===2){detail.hidden=true;thinkingGallery.open();return;}
     detail.hidden=false;
     detail.querySelector('.life-content-id').textContent=systemTitle+' · '+String(index+1).padStart(2,'0');
@@ -161,6 +164,7 @@ export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }
   }
   function enter() {
     if(phase !== 'overview') return;
+    prepareSurfaces();
     viewingDistance=defaultViewingDistance;
     if(detailedPrimary){
       planet.userData.originalSubsystemMaterial=planet.material;

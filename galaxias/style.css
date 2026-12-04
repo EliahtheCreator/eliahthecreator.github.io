@@ -325,7 +325,7 @@ html.day-mode .cover-slide { filter: invert(1); }
 .site-navigation .mode-button[aria-pressed="true"] { opacity: 1; background: #ffffff0f; }
 .mode-icon { display: block; width: 40px; height: 40px; object-fit: contain; }
 .sol-icon, .luna-icon {
-  background-image: url('assets/sol-luna.png');
+  background-image: url('assets/sol-luna.webp');
   background-size: 200% 100%;
   background-repeat: no-repeat;
 }
@@ -835,3 +835,8 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
 .planet-nav-row.expanded>.satellite-menu{opacity:1;visibility:visible;transform:translateX(0);z-index:2;}
 @media(max-width:600px){.planet-menu{width:min(48vw,210px);left:0;}.satellite-menu{width:min(43vw,190px);}.planet-menu button{padding:9px 7px;}}
 @media(prefers-reduced-motion:reduce){.satellite-menu{transition:none;}}
+
+.galaxy-loader{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#050505;pointer-events:none;}
+.galaxy-loader img{width:clamp(100px,22vw,170px);height:auto;}
+.galaxy-loader[hidden],.touch-gesture{display:none;}
+@media(pointer:coarse){.touch-gesture{display:inline;}.desktop-gesture{display:none;}.scene{touch-action:pan-y;}.scene #galaxy{touch-action:none;}.cursor-layer,.cursor-ring,.cursor-dot{display:none!important;}}

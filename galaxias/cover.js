@@ -4,10 +4,18 @@ const coverLocations = ['Florence, Italy', 'Siena, Italy', 'Rome, Italy'];
 let selectedCover = 0;
 let coverRequest = 0;
 
+const coverLoader=document.querySelector('.hero .galaxy-loader');
+coverSlides[0].decode().catch(()=>{}).finally(()=>coverLoader.remove());
+
 async function selectCover(index) {
   selectedCover = (index + coverSlides.length) % coverSlides.length;
   const selectedIndex = selectedCover;
   const request = ++coverRequest;
+  const image=coverSlides[selectedIndex];
+  if(image.dataset.src && !image.hasAttribute('src')){
+    for(const source of image.parentElement.querySelectorAll('source'))source.srcset=source.dataset.srcset;
+    image.src=image.dataset.src;
+  }
   try {
     await coverSlides[selectedIndex].decode();
   } catch {

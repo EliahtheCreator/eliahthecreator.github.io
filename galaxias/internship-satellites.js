@@ -1,12 +1,7 @@
 import * as THREE from './three.module.js';
 import { createPlanetSurface } from './planet-surface.js?v=5';
 
-export const internshipTopics=[
-  {title:'ISpark',subtitle:'',name:'ISpark',radius:.074,color:0xec398d,note:"I'm here now！",hoverLabel:"ISpark AI · HRBP\n2026.09-Present"},
-  {title:'Tripo',subtitle:'',name:'Tripo',radius:.058,color:0xffffff,surface:'tripo',hoverLabel:'VAST AI · HR Intern\n2026.07-2026.09'},
-  {title:'Kling',subtitle:'',name:'Kling',radius:.090,color:0xff8a30,ring:true,hoverLabel:'Kling AI · HR Intern\n2026.03-2026.07'},
-  {title:'No Tiltle',subtitle:'',name:'No Tiltle',radius:.042,color:0xc52d37,hoverLabel:'Gaotu · Operations Intern\n2025.06-2025.08'}
-];
+
 
 // Evaluate coherent noise on a sphere so sparse yellow patches have no longitude seam.
 export function createTripoSurface(){

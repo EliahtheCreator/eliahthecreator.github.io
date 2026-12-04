@@ -4,7 +4,7 @@ import { createEducationSurface } from './planet-surface.js?v=8';
 import { universeMotion, createMotionControl } from './universe-motion.js?v=2';
 import { createVenusSurfaces } from './venus-surface.js';
 import { createLifeFocus } from './life-focus.js?v=79';
-import { createSky } from './sky.js?v=41';
+import { createSky } from './sky.js?v=42';
 import * as THREE from './three.module.js';
 const sceneEl=document.querySelector('#scene'), canvas=document.querySelector('#galaxy'), labels=document.querySelector('#labels');
 const items=[['我热爱的事','LIFE'],['我的关键词','KEYWORDS'],['探索与积累','EXPLORATION'],['实习经历','INTERNSHIP'],['教育背景','EDUCATION']];

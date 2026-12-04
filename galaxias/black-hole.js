@@ -4,7 +4,7 @@ export const BLACK_HOLE_DIRECTION=new THREE.Vector3(-.82,-.12,.57).normalize();
 
 // Animate the filaments in the original texture while keeping its silhouette and bloom anchored.
 export function createBlackHole(scene) {
-  const texture=new THREE.TextureLoader().load('assets/space/black-hole-restored-v1.png',loaded=>{material.uniforms.texel.value.set(1/loaded.image.width,1/loaded.image.height);});
+  const texture=new THREE.TextureLoader().load(new URL('./assets/space/black-hole-restored-v1.png',import.meta.url).href,loaded=>{material.uniforms.texel.value.set(1/loaded.image.width,1/loaded.image.height);});
   texture.colorSpace=THREE.SRGBColorSpace;
   texture.anisotropy=8;
   const material=new THREE.ShaderMaterial({
@@ -24,7 +24,7 @@ export function createBlackHole(scene) {
         vec3 original=holeSample(uv);
         float originalLight=holeLuma(original);
         float across=(uv.y-.5)-.55*(uv.x-.5);
-        float textureMask=exp(-across*across*180.)*smoothstep(.025,.30,originalLight);
+
         // Measure angles in image pixels, with left/right relative to the tilted disc.
         vec2 metric=vec2(texel.y/texel.x,1.);
         vec2 origin=vec2(.487,.519);
@@ -32,9 +32,16 @@ export function createBlackHole(scene) {
         vec2 axis=normalize(vec2(1.,.47));
         float side=dot(p,axis);
         float height=dot(p,vec2(-axis.y,axis.x));
+        // Shift the deformation footprints into the bright band at its two crossings.
+        // The compact windows leave the other filaments and their travel unchanged.
+        float junction=(1.-smoothstep(.020,.085,abs(abs(side)-.25)))
+                      *(1.-smoothstep(.025,.095,abs(height)));
+        float maskHeight=height+.022*junction;
+        float maskAcross=across-.022*junction;
+        float textureMask=exp(-maskAcross*maskAcross*180.)*smoothstep(.025,.30,originalLight);
         float radius=length(p);
         float ring=smoothstep(.16,.22,radius)*(1.-smoothstep(.31,.39,radius))
-                  *smoothstep(.023,.080,abs(height))*smoothstep(.009,.14,originalLight);
+                  *smoothstep(.023,.080,abs(maskHeight))*smoothstep(.009,.14,originalLight);
         // Start at the midpoint of each arc; the outer filaments follow a little later.
         float arcDistance=atan(abs(side),max(abs(height),.0001));
         float swing=sin(max(0.,flowTime*.84-arcDistance*.55));

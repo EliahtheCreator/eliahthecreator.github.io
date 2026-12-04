@@ -903,3 +903,8 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
   animation:scene-curtain-in .38s ease-in-out both;
 }
 @keyframes scene-curtain-in{from{opacity:0}to{opacity:1}}
+
+.contact-theme-nav{display:flex;align-items:center;gap:clamp(12px,2.5vw,36px)}
+.contact-theme-nav>a{padding:12px 0}
+.nav-divider{width:1px;height:1em;background:currentColor;opacity:.65}
+@media(max-width:700px){.contact-theme-nav{gap:6px}}

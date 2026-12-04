@@ -1,4 +1,4 @@
-import { lifeTopics, explorationTopics, internshipTopics } from './satellite-topics.js';
+import { keywordTopics, lifeTopics, explorationTopics, internshipTopics } from './satellite-topics.js?v=2';
 const menuToggle = document.querySelector('.galaxy-menu-toggle');
 const planetMenu = document.querySelector('#planet-menu');
 
@@ -65,7 +65,7 @@ function navigateToPlanet(planet, satellite) {
   window.dispatchEvent(new CustomEvent('open-planet',{detail:{planet,satellite}}));
 }
 {
-  const topicsByPlanet=[lifeTopics,null,explorationTopics,internshipTopics,null];
+  const topicsByPlanet=[lifeTopics,keywordTopics,explorationTopics,internshipTopics,null];
   planetMenu.querySelectorAll('[data-planet]').forEach(button => {
     const planet=Number(button.dataset.planet);
     const topics=topicsByPlanet[planet];

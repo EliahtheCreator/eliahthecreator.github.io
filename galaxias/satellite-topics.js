@@ -13,3 +13,8 @@ export const lifeTopics=[
     { title: 'Travel', subtitle: '旅行', name: 'Hermóðr-1A' },
     { title: 'Thinking', subtitle: '思考', name: 'Huginn-1A' }
   ];
+
+export const keywordTopics=[
+  ['Passionate Learner','热爱学习'],['Task-oriented','任务导向'],
+  ['Ever-thinking','持续思考'],['Self-driven','独立自主']
+].map(([name,subtitle],i)=>({name,title:name,subtitle,radius:.04+i*.004}));

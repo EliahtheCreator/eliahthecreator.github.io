@@ -1,5 +1,5 @@
 import * as THREE from './three.module.js';
-import { createBlackHole } from './black-hole.js?v=13';
+import { createBlackHole } from './black-hole.js?v=14';
 
 // Flow the shared cloud texture inside both the band and the separate cloud silhouettes.
 export function createSky(section) {

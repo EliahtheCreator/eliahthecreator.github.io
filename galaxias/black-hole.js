@@ -2,7 +2,7 @@ import * as THREE from './three.module.js';
 
 export const BLACK_HOLE_DIRECTION=new THREE.Vector3(-.82,-.12,.57).normalize();
 
-// Keep the reference outline fixed; drift fine texture only inside the bright disc.
+// Animate the filaments in the original texture while keeping its silhouette and bloom anchored.
 export function createBlackHole(scene) {
   const texture=new THREE.TextureLoader().load('assets/space/black-hole-restored-v1.png',loaded=>{material.uniforms.texel.value.set(1/loaded.image.width,1/loaded.image.height);});
   texture.colorSpace=THREE.SRGBColorSpace;
@@ -25,9 +25,25 @@ export function createBlackHole(scene) {
         float originalLight=holeLuma(original);
         float across=(uv.y-.5)-.55*(uv.x-.5);
         float textureMask=exp(-across*across*180.)*smoothstep(.025,.30,originalLight);
-        // A few pixels of parallel drift, never angular rotation or spiral deformation.
-        float drift=.007*sin(flowTime*.65)*textureMask;
-        vec2 detailUV=uv+vec2(.90,.44)*drift;
+        // Measure angles in image pixels, with left/right relative to the tilted disc.
+        vec2 metric=vec2(texel.y/texel.x,1.);
+        vec2 origin=vec2(.487,.519);
+        vec2 p=(uv-origin)*metric;
+        vec2 axis=normalize(vec2(1.,.47));
+        float side=dot(p,axis);
+        float height=dot(p,vec2(-axis.y,axis.x));
+        float radius=length(p);
+        float ring=smoothstep(.16,.22,radius)*(1.-smoothstep(.31,.39,radius))
+                  *smoothstep(.023,.080,abs(height))*smoothstep(.009,.14,originalLight);
+        // Start at the midpoint of each arc; the outer filaments follow a little later.
+        float arcDistance=atan(abs(side),max(abs(height),.0001));
+        float swing=sin(max(0.,flowTime*.84-arcDistance*.55));
+        // Inverse texture lookup: positive sampling angle gives clockwise visual motion.
+        float angle=.085*swing*(2.*smoothstep(-.023,.023,side)-1.)*ring;
+        float c=cos(angle),s=sin(angle);
+        vec2 rotated=vec2(c*p.x-s*p.y,s*p.x+c*p.y);
+        float drift=mix(.007,.017,smoothstep(-.02,.21,side))*sin(flowTime*.65)*textureMask;
+        vec2 detailUV=uv+(rotated-p)/metric+vec2(.90,.44)*drift;
         vec3 source=holeSample(detailUV);
         // Sharpen only native image detail; the separately sampled bloom stays soft.
         vec3 average=(holeSample(detailUV+vec2(texel.x,0.))

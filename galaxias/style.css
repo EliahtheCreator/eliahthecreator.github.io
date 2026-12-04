@@ -13,6 +13,7 @@ body{background:#050505;color:#f2f2f2;cursor:none}a,button,.scene{cursor:none!im
 .zoom-rail::after{left:100%;}
 .zoom-node{left:var(--zoom-position,37.5%);width:7px;height:7px;box-shadow:0 0 7px #fff;}
 .zoom-value{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:11px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:white;text-shadow:0 0 3px #141414;}
+.zoom-hint{position:absolute;top:calc(50% + 9px);left:0;width:100%;text-align:center;white-space:nowrap;color:#ddd;font:11px/1.35 system-ui,sans-serif;pointer-events:none;}
 #galaxy-zoom:focus-visible + .zoom-rail .zoom-node{outline:1px solid white;outline-offset:3px;}
 html.day-mode .zoom-rail{filter:invert(1) drop-shadow(0 0 1px white);}
 .life-focused .zoom-controls{visibility:hidden;}
@@ -901,5 +902,4 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
   content:"";position:absolute;inset:0;background:#000;
   animation:scene-curtain-in .38s ease-in-out both;
 }
-html.day-mode #scene .galaxy-loader.revealing-scene::after{background:white;}
 @keyframes scene-curtain-in{from{opacity:0}to{opacity:1}}

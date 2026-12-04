@@ -14,7 +14,7 @@ async function load(){
   try {
     await import('./three.module.js');
     progress(1);
-    await import('./scene3d.js?v=144');
+    await import('./scene3d.js?v=145');
     progress(2);
     ready=true;
     window.removeEventListener('open-planet',queueDestination);

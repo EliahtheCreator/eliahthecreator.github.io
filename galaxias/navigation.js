@@ -11,7 +11,12 @@ function closePlanetMenu() {
 }
 const galaxyMenu = document.querySelector('.galaxy-menu');
 let menuCloseTimer;
+function positionPlanetMenu(){
+  planetMenu.style.setProperty('--mobile-menu-left',(8-galaxyMenu.getBoundingClientRect().left)+'px');
+}
+window.addEventListener('resize',positionPlanetMenu);
 function openPlanetMenu() {
+  positionPlanetMenu();
   clearTimeout(menuCloseTimer);
   planetMenu.classList.add('is-open');
   planetMenu.inert = false;
@@ -79,6 +84,11 @@ function navigateToPlanet(planet, satellite) {
     toggle.setAttribute('aria-controls',list.id);
     row.append(button,toggle,list);
     function expand(open){
+      if(open)for(const other of planetMenu.querySelectorAll('.planet-nav-row.expanded')){
+        if(other===row)continue;
+        other.classList.remove('expanded');other.querySelector('.satellite-menu').inert=true;
+        other.querySelector('.satellite-toggle').setAttribute('aria-expanded','false');
+      }
       list.inert=!open;
       row.classList.toggle('expanded',open);
       toggle.setAttribute('aria-expanded',String(open));

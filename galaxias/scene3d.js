@@ -3,7 +3,7 @@ import { bindTouchCamera } from './touch-camera.js?v=2';
 import { createEducationSurface } from './planet-surface.js?v=8';
 import { universeMotion, createMotionControl } from './universe-motion.js?v=2';
 import { createVenusSurfaces } from './venus-surface.js';
-import { createLifeFocus } from './life-focus.js?v=73';
+import { createLifeFocus } from './life-focus.js?v=74';
 import { createSky } from './sky.js?v=40';
 import * as THREE from './three.module.js';
 const sceneEl=document.querySelector('#scene'), canvas=document.querySelector('#galaxy'), labels=document.querySelector('#labels');
@@ -293,6 +293,7 @@ function zoomBy(delta) {
   distance = nextDistance;
   skyDirty = true;
 }
+let educationPinned=false;
 let yaw=0,pitch=.29,distance=defaultDistance,drag=false,moved=false,lastX=0,lastY=0,hover=-1,displayed=-1,t=0;const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
 function resize(){let w=sceneEl.clientWidth,h=sceneEl.clientHeight,pad=200;sceneEl.dataset.renderPad=pad;renderer.setSize(w,h+pad,false);canvas.style.position='absolute';canvas.style.top=-pad+'px';canvas.style.height=h+pad+'px';camera.aspect=w/h;camera.setViewOffset(w,h,0,Math.min(30,h*.045)-pad,w,h+pad);camera.updateProjectionMatrix();skyDirty=true}new ResizeObserver(resize).observe(sceneEl);resize();
 let inView=false,frame=0,lastDraw=0,firstFrame=true,albumOpen=false;
@@ -317,8 +318,9 @@ planets.forEach((planet,index)=>{
   const radius=orbitRadius(index);
   planet.position.set(Math.cos(angle)*radius,0,Math.sin(angle)*radius);
 });
-if(!activeFocus()){camera.position.set(distance*Math.sin(yaw)*Math.cos(pitch),distance*Math.sin(pitch),distance*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(0,0,0);camera.rotateZ(-THREE.MathUtils.degToRad(9));}lifeFocus.update();internshipFocus.update();explorationFocus.update();navigatePending();const skyNow=performance.now(),skyCameraMoved=previousSkyQuaternion.angleTo(camera.quaternion)>.00001;if(skyCameraMoved)lastSkyMotion=skyNow;const skyMoving=skyNow-lastSkyMotion<180;if(skyDirty||skyMoving||skyNow-lastSkyRender>66){lastSkyRender=skyNow;renderSky(camera,sceneEl.clientHeight,(defaultDistance / distance) ** .10,skyMoving?.72:(mobile?.9:1));previousSkyQuaternion.copy(camera.quaternion);skyDirty=false;}planets.forEach((p,i)=>{p.material.emissiveIntensity+=((hover===i?.12:0)-p.material.emissiveIntensity)*.045;const glow=p.userData.atmosphere.material.uniforms.hoverStrength;glow.value+=((hover===i?1:0)-glow.value)*.045});internshipPlanet.getWorldPosition(saturnRing.material.uniforms.planetCenter.value);updateCaptions();renderer.render(scene,camera);if(firstFrame){firstFrame=false;sceneEl.dispatchEvent(new Event("galaxy-first-frame"));}if(hover!==displayed){displayed=hover;labels.innerHTML=hover<0?'':hover===4?'<div class="planet-label education-label">'+educationHTML+'</div>':`<div class="planet-label"><strong>${items[hover][0]}</strong><small>${items[hover][1]}</small><p>点击查看，探索更多关于我的故事。</p></div>`;if(hover>=0)requestAnimationFrame(()=>labels.firstElementChild?.classList.add('visible'))}if(hover>=0&&labels.firstElementChild){let pos=planets[hover].position.clone().project(camera),w=sceneEl.clientWidth,h=sceneEl.clientHeight;labels.firstElementChild.style.left=Math.min((pos.x+1)*w/2,w-(hover===4?290:220))+'px';labels.firstElementChild.style.top=((1-pos.y)*(h+Number(sceneEl.dataset.renderPad||0))/2-Number(sceneEl.dataset.renderPad||0))+'px'}}
-function hit(e){if(activeFocus())return -1;let r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);let hits=ray.intersectObjects(planets,false);return hits.length?planets.indexOf(hits[0].object):-1}
+if(!activeFocus()){camera.position.set(distance*Math.sin(yaw)*Math.cos(pitch),distance*Math.sin(pitch),distance*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(0,0,0);camera.rotateZ(-THREE.MathUtils.degToRad(9));}lifeFocus.update();internshipFocus.update();explorationFocus.update();navigatePending();const skyNow=performance.now(),skyCameraMoved=previousSkyQuaternion.angleTo(camera.quaternion)>.00001;if(skyCameraMoved)lastSkyMotion=skyNow;const skyMoving=skyNow-lastSkyMotion<180;if(skyDirty||skyMoving||skyNow-lastSkyRender>66){lastSkyRender=skyNow;renderSky(camera,sceneEl.clientHeight,(defaultDistance / distance) ** .10,skyMoving?.72:(mobile?.9:1));previousSkyQuaternion.copy(camera.quaternion);skyDirty=false;}planets.forEach((p,i)=>{p.material.emissiveIntensity+=((hover===i?.12:0)-p.material.emissiveIntensity)*.045;const glow=p.userData.atmosphere.material.uniforms.hoverStrength;glow.value+=((hover===i?1:0)-glow.value)*.045});internshipPlanet.getWorldPosition(saturnRing.material.uniforms.planetCenter.value);updateCaptions();renderer.render(scene,camera);if(firstFrame){firstFrame=false;sceneEl.dispatchEvent(new Event("galaxy-first-frame"));}const target=activeFocus()?-1:hover>=0?hover:educationPinned?4:-1;if(target!==displayed){displayed=target;labels.innerHTML=target<0?'':target===planets.length?'<div class="planet-label"><strong>快速了解我正在做什么？</strong></div>':target===4?'<div class="planet-label education-label">'+educationHTML+'</div>':`<div class="planet-label"><strong>${items[target][0]}</strong><small>${items[target][1]}</small><p>点击查看，探索更多关于我的故事。</p></div>`;if(target>=0)requestAnimationFrame(()=>labels.firstElementChild?.classList.add('visible'))}if(target>=0&&labels.firstElementChild){let pos=pickTargets[target].getWorldPosition(new THREE.Vector3()).project(camera),w=sceneEl.clientWidth,h=sceneEl.clientHeight;labels.firstElementChild.style.left=Math.min((pos.x+1)*w/2,w-(target===4?290:220))+'px';labels.firstElementChild.style.top=((1-pos.y)*(h+Number(sceneEl.dataset.renderPad||0))/2-Number(sceneEl.dataset.renderPad||0))+'px'}}
+const pickTargets=[...planets,sun];
+function hit(e){if(activeFocus())return -1;let r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);let hits=ray.intersectObjects(pickTargets,false);return hits.length?pickTargets.indexOf(hits[0].object):-1}
 function rotateView(dx,dy){
   if(activeFocus())activeFocus().rotate(dx,dy);
   else{yaw-=dx*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+dy*.008));}
@@ -326,7 +328,7 @@ function rotateView(dx,dy){
 }
 bindTouchCamera(canvas,sceneEl,ratio=>zoomBy(ratio*(activeFocus()?10:12)),rotateView);
 sceneEl.addEventListener('pointercancel',()=>{drag=false;moved=true;});
-sceneEl.addEventListener('pointerdown',e=>{if(e.target.closest('button,.internship-reader'))return;if(e.target.closest('.drawing-side-panel'))e.preventDefault();drag=true;moved=false;lastX=e.clientX;lastY=e.clientY;if(e.pointerType!=='touch')sceneEl.setPointerCapture(e.pointerId)});sceneEl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(drag){let dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>1)moved=true;rotateView(dx,dy);lastX=e.clientX;lastY=e.clientY}else hover=hit(e)});sceneEl.addEventListener('pointerup',e=>{if(drag&&!moved){let i=hit(e);if(i>=0)openDetail(i)}drag=false});sceneEl.addEventListener('pointerleave',()=>hover=-1);sceneEl.addEventListener('wheel',e=>{if(!e.shiftKey||e.target.closest('.internship-reader,.thinking-reader'))return;
+sceneEl.addEventListener('pointerdown',e=>{if(e.target.closest('button,.internship-reader'))return;if(e.target.closest('.drawing-side-panel'))e.preventDefault();drag=true;moved=false;lastX=e.clientX;lastY=e.clientY;if(e.pointerType!=='touch')sceneEl.setPointerCapture(e.pointerId)});sceneEl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(drag){let dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>1)moved=true;rotateView(dx,dy);lastX=e.clientX;lastY=e.clientY}else hover=hit(e)});sceneEl.addEventListener('pointerup',e=>{if(drag&&!moved){let i=hit(e);if(i>=0)openDetail(i);else educationPinned=false;}drag=false});sceneEl.addEventListener('pointerleave',()=>hover=-1);sceneEl.addEventListener('wheel',e=>{if(!e.shiftKey||e.target.closest('.internship-reader,.thinking-reader'))return;
 e.preventDefault();
 const now=performance.now();
 if(now-lastExitWheel<180){lastExitWheel=now;return;}
@@ -335,12 +337,20 @@ const amount=THREE.MathUtils.clamp((e.deltaY||e.deltaX)*unit*.01,-6,6);
 if(Math.sign(amount)!==Math.sign(wheelBalance))wheelBalance=0;
 wheelBalance=THREE.MathUtils.clamp(wheelBalance+amount,-18,18)},{passive:false});document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>zoomBy(-Number(b.dataset.zoom)*10));
 function openDetail(i){
+  educationPinned=false;
+  if(i===planets.length){
+    hover=-1;
+    document.querySelector('#detail').hidden=true;
+    pendingPlanet=3;
+    pendingSatellite=internshipFocus.topics.findIndex(topic=>topic.name==='ISpark');
+    return;
+  }
   const current=activeFocus();
   if(current){pendingPlanet=i;current.exit();return;}
   hover=-1;document.querySelector('#detail').hidden=true;
   const detail=document.querySelector('#detail');detail.classList.toggle('education-detail',i===4);
   const copy=detail.querySelector('.detail-body');copy.replaceChildren();
-  if(i===4){copy.innerHTML=educationHTML;detail.hidden=false;return;}
+  if(i===4){educationPinned=true;return;}
   copy.innerHTML='<p>这里将展示你的相关内容，期待你的故事。</p>';
   if(i===0){lifeFocus.enter();return;}
   if(i===3){internshipFocus.enter();return;}

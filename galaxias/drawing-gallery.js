@@ -6,7 +6,7 @@ const drawingWorks=[{title:'no title',zh:'',src:'assets/drawing/work-1.jpg'},{ti
 export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,kind='drawing'}){
  const thinking=kind==='thinking';
  const works=thinking?[{title:'Mjölnir',zh:'职业的思考'},{title:'Yggdrasil',zh:'生命的思考'},{title:'On My Way',zh:'我一直在路上'}]:drawingWorks;
- const title=thinking?'Thinking':'Drawing',lookUpDuration=1800,skyPauseDuration=thinking?3000:1000,lookDownDuration=1800;
+ const title=thinking?'Constellation Huginn':'Constellation Bragi',lookUpDuration=1800,skyPauseDuration=thinking?3000:1000,lookDownDuration=1800;
  const travelDuration=lookUpDuration+skyPauseDuration+lookDownDuration;
  const scene=system.parent,group=new THREE.Group();scene.add(group);group.position.set(...(thinking?[-40,12,-36]:[36,10,-32]));group.visible=false;
  const positions=(thinking?[[-1.7,1.5,-.6],[.1,-.85,.8],[2.15,.6,-.4]]:[[-3.5,-.5,-.65],[-2.6,1,.65],[-1,.15,-.7],[.35,1.65,.9],[1.1,.65,.15],[2.8,1.25,-.8],[4,.4,.7]]).map(([x,y,z])=>new THREE.Vector3(thinking?x:-x,y,z));

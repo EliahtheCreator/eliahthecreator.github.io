@@ -858,3 +858,11 @@ html.day-mode .mode-button .mode-artwork .mode-icon{filter:grayscale(1) brightne
 .load-readout{font-size:11px;color:#ddd;font-variant-numeric:tabular-nums;letter-spacing:.05em;}
 @media(prefers-reduced-motion:reduce){.loading-ring,.loading-ring b{animation:none;}}
 .galaxy-loader:not(.loader-visible) :is(.loading-ring,.loading-ring b){animation-play-state:paused;}
+
+@media(max-width:700px),(pointer:coarse){
+  .planet-menu{left:var(--mobile-menu-left,0);width:min(46vw,210px);transform:translateY(-8px);}
+  .planet-menu.is-open{transform:none;}
+  .planet-menu,.planet-menu .satellite-menu{background:rgba(16,16,16,.52);border:1px solid #ffffff24;border-radius:12px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+  .planet-menu .satellite-menu{left:calc(100% + 17px);width:min(45vw,205px);transform:translateY(-3px);}
+  .planet-nav-row.expanded>.satellite-menu{transform:none;}
+}

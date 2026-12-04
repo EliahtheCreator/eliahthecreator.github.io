@@ -1,8 +1,8 @@
 export const careerReflection = {
   title: ['Growing into an HR lead', '从招聘执行到统筹 HR'],
   intro: [
-    'I work full-time in HR. Recruitment taught me how to listen to a candidate, discuss expectations and keep a process moving. As I take on other kinds of HR work, I keep coming back to one question: when I have a little more time, what deserves a closer look?',
-    '我是一名专职 HR。做招聘让我学会了听候选人讲自己的选择，和对方谈预期，也学会了把一件事跟到最后。慢慢接触到招聘之外的工作，我开始问自己：当手里多出一点时间，有什么事值得我再往深处看一眼？'
+    'I work in human resources. Recruitment taught me how to listen to a candidate, discuss expectations and keep a process moving. As I take on other kinds of HR work, I keep coming back to one question: when I have a little more time, what deserves a closer look?',
+    '我是一名从事人力资源的工作者。做招聘让我学会了听候选人讲自己的选择，和对方谈预期，也学会了把一件事跟到最后。慢慢接触到招聘之外的工作，我开始问自己：当手里多出一点时间，有什么事值得我再往深处看一眼？'
   ],
   sections: [
     {title:['Learning to ask a better question','一、先把问题问清楚'],rows:[

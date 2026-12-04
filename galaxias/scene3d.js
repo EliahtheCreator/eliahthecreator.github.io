@@ -3,7 +3,7 @@ import { bindTouchCamera } from './touch-camera.js?v=2';
 import { createEducationSurface } from './planet-surface.js?v=8';
 import { universeMotion, createMotionControl } from './universe-motion.js?v=2';
 import { createVenusSurfaces } from './venus-surface.js';
-import { createLifeFocus } from './life-focus.js?v=77';
+import { createLifeFocus } from './life-focus.js?v=78';
 import { createSky } from './sky.js?v=40';
 import * as THREE from './three.module.js';
 const sceneEl=document.querySelector('#scene'), canvas=document.querySelector('#galaxy'), labels=document.querySelector('#labels');

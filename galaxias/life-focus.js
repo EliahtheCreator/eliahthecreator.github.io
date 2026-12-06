@@ -6,7 +6,7 @@ import { createInternshipSurfaces, addKlingRing } from './internship-satellites.
 import { universeMotion } from './universe-motion.js?v=2';
 import * as THREE from './three.module.js';
 import { createDrawingGallery } from './drawing-gallery.js?v=25';
-import { createTravelGallery } from './travel-gallery.js?v=29';
+import { createTravelGallery } from './travel-gallery.js?v=30';
 
 export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }) {
   const keywords=kind==='keywords',internship=kind==='internship',exploration=kind==='exploration',isLife=kind==='life';

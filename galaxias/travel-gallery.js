@@ -1,5 +1,6 @@
 // Photo order and locations follow Eliah's confirmed attachment numbering.
 const cities = [
+  { id: 'tibet', name: 'Tibet', zh: '西藏', country: 'China*', photos: [75, 76, 77, 71, 72, 73, 74, 78] },
   { id: 'ulanqab', name: 'Ulanqab', zh: '乌兰察布', country: 'China*', photos: [66, 67, 68, 69, 70] },
   { id: 'beijing', name: 'Beijing', zh: '北京', country: 'China*', photos: [62, 64, 65, 63] },
   { id: 'sanya', name: 'Sanya', zh: '三亚', country: 'China*', photos: [58, 59, 60, 61] },
@@ -24,13 +25,13 @@ const countries = [
   { id: 'france', name: 'France', zh: '法国', cities: ['paris', 'colmar'] },
   { id: 'germany', name: 'Germany', zh: '德国', cities: ['bayern'] },
   { id: 'liechtenstein', name: 'Liechtenstein', zh: '列支敦士登', cities: ['vaduz'] },
-  { id: 'china', name: 'China*', zh: '中国', cities: ['sanya', 'beijing', 'ulanqab'] },
+  { id: 'china', name: 'China*', zh: '中国', cities: ['sanya', 'beijing', 'ulanqab', 'tibet'] },
   { id: 'georgia', name: 'Georgia', zh: '格鲁吉亚', cities: [], planned: true },
   { id: 'armenia', name: 'Armenia', zh: '亚美尼亚', cities: [], planned: true },
   { id: 'azerbaijan', name: 'Azerbaijan', zh: '阿塞拜疆', cities: [], planned: true }
 ];
 const countryMaps = {
-  china: { src: 'assets/maps/china-outline-glow.svg', width: 1536, height: 1024, markers: { sanya: [51.5, 94.5], beijing: [66.3, 37.8], ulanqab: [60.5, 35.3] } },
+  china: { src: 'assets/maps/china-outline-glow.svg', width: 1536, height: 1024, markers: { sanya: [51.5, 94.5], beijing: [66.3, 37.8], ulanqab: [60.5, 35.3], tibet: [28, 64] } },
   liechtenstein: { src: 'assets/maps/liechtenstein-outline-glow.svg', width: 1064, height: 1479, markers: { vaduz: [37, 55] } },
   switzerland: { src: 'assets/maps/switzerland-outline-glow.svg', width: 1479, height: 1064, markers: { lucerne: [50.5, 41.5], obwalden: [50, 51], interlaken: [40.5, 54], berne: [33, 42] } },
   georgia: { src: 'assets/maps/georgia-outline-glow.svg', width: 1709, height: 920, markers: {} },
@@ -55,6 +56,10 @@ const worldLocations = {
 };
 const photos = cities.flatMap(city => city.photos.map(number => ({ number, city })));
 const photoCaptions = {
+  71: '纳木错之行 · 雪山', 72: '纳木错之行 · 经幡',
+  73: '纳木错之行 · 沿途', 74: '布达拉宫 · Potala Palace',
+  75: '纳木错 · Namtso', 76: '纳木错 · Namtso',
+  77: '纳木错 · Namtso', 78: '布达拉宫 · Potala Palace',
   2: '琉森湖 · Lake Lucerne', 4: '琉森湖 · Lake Lucerne', 12: '琉森湖 · Lake Lucerne',
   11: '琉森夜景', 8: '豪夫教堂 · Hofkirche St. Leodegar', 13: '哭泣的狮子 · Löwendenkmal',
   14: '铁力士雪山 · Mount Titlis', 15: '铁力士雪山 · Mount Titlis',

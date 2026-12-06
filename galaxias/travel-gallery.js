@@ -1,5 +1,7 @@
 // Photo order and locations follow Eliah's confirmed attachment numbering.
 const cities = [
+  { id: 'luoyang', name: 'Luoyang', zh: '洛阳', country: 'China*', photos: [79, 80] },
+  { id: 'xiamen', name: 'Xiamen', zh: '厦门', country: 'China*', photos: [81, 82, 83] },
   { id: 'tibet', name: 'Tibet', zh: '西藏', country: 'China*', photos: [75, 76, 77, 71, 72, 73, 74, 78] },
   { id: 'ulanqab', name: 'Ulanqab', zh: '乌兰察布', country: 'China*', photos: [66, 67, 68, 69, 70] },
   { id: 'beijing', name: 'Beijing', zh: '北京', country: 'China*', photos: [62, 64, 65, 63] },
@@ -25,13 +27,13 @@ const countries = [
   { id: 'france', name: 'France', zh: '法国', cities: ['paris', 'colmar'] },
   { id: 'germany', name: 'Germany', zh: '德国', cities: ['bayern'] },
   { id: 'liechtenstein', name: 'Liechtenstein', zh: '列支敦士登', cities: ['vaduz'] },
-  { id: 'china', name: 'China*', zh: '中国', cities: ['sanya', 'beijing', 'ulanqab', 'tibet'] },
+  { id: 'china', name: 'China*', zh: '中国', cities: ['sanya', 'beijing', 'ulanqab', 'tibet', 'luoyang', 'xiamen'] },
   { id: 'georgia', name: 'Georgia', zh: '格鲁吉亚', cities: [], planned: true },
   { id: 'armenia', name: 'Armenia', zh: '亚美尼亚', cities: [], planned: true },
   { id: 'azerbaijan', name: 'Azerbaijan', zh: '阿塞拜疆', cities: [], planned: true }
 ];
 const countryMaps = {
-  china: { src: 'assets/maps/china-outline-glow.svg', width: 1536, height: 1024, markers: { sanya: [51.5, 94.5], beijing: [66.3, 37.8], ulanqab: [60.5, 35.3], tibet: [28, 64] } },
+  china: { src: 'assets/maps/china-outline-glow.svg', width: 1536, height: 1024, markers: { sanya: [51.5, 94.5], beijing: [66.3, 37.8], ulanqab: [60.5, 35.3], tibet: [28, 64], luoyang: [59, 53], xiamen: [66, 77] } },
   liechtenstein: { src: 'assets/maps/liechtenstein-outline-glow.svg', width: 1064, height: 1479, markers: { vaduz: [37, 55] } },
   switzerland: { src: 'assets/maps/switzerland-outline-glow.svg', width: 1479, height: 1064, markers: { lucerne: [50.5, 41.5], obwalden: [50, 51], interlaken: [40.5, 54], berne: [33, 42] } },
   georgia: { src: 'assets/maps/georgia-outline-glow.svg', width: 1709, height: 920, markers: {} },

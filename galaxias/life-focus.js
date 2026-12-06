@@ -5,7 +5,7 @@ import { createUranusSurface, createExplorationSurface, createIcyMoonSurface, cr
 import { createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=8';
 import { universeMotion } from './universe-motion.js?v=2';
 import * as THREE from './three.module.js';
-import { createDrawingGallery } from './drawing-gallery.js?v=25';
+import { createDrawingGallery } from './drawing-gallery.js?v=26';
 import { createTravelGallery } from './travel-gallery.js?v=30';
 
 export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }) {

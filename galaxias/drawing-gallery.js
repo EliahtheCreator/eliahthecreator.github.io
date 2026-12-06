@@ -2,7 +2,11 @@ import { createThinkingReader } from './thinking-reader.js?v=2';
 import { careerReflection } from './career-reflection.js?v=3';
 import { bindDetailExit, revealDetailPanel } from './detail-interaction.js?v=2';
 import * as THREE from './three.module.js';
-const drawingWorks=[{title:'no title',zh:'',src:'assets/drawing/work-1.jpg'},{title:'Tears of Steel',zh:'钢铁之泪',src:'assets/drawing/work-2.jpg'},{title:'Embrace my heart',zh:'天空拥抱我破碎的心灵',src:'assets/drawing/work-3.jpg'}];
+const drawingWorks=[{title:'no title',zh:'',src:'assets/drawing/work-1.jpg'},{title:'Tears of Steel',zh:'钢铁之泪',src:'assets/drawing/work-2.jpg'},{title:'Embrace my heart',zh:'天空拥抱我破碎的心灵',src:'assets/drawing/work-3.jpg'},
+ {title:'Untitled IV',zh:'',src:'assets/drawing/work-4.jpg'},
+ {title:'Untitled V',zh:'',src:'assets/drawing/work-5.jpg'},
+ {title:'Untitled VI',zh:'',src:'assets/drawing/work-6.jpg'},
+ {title:'Untitled VII',zh:'',src:'assets/drawing/work-7.jpg'}];
 export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,kind='drawing'}){
  const thinking=kind==='thinking';
  const works=thinking?[{title:'Mjölnir',zh:'职业的思考'},{title:'Yggdrasil',zh:'生命的思考'},{title:'On My Way',zh:'我一直在路上'}]:drawingWorks;

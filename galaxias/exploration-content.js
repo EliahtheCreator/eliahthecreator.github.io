@@ -3,6 +3,14 @@ export const explorationContent={
     "subtitle": "Agent应用探索",
     "docs": [
       {
+        "title": "Galaxias",
+        "text": "# Galaxias\n\n想做一个独特的个人名片吗？如果你感兴趣的话，可以尝试一下深空主题的Galaxias！\n\n在Galaxias，你可以游览3D环绕星空场景，可切换三种不同色调的主题，星系里的每个星球及其卫星都可实现交互探索。每个星球和卫星都是描述你的一枚个人标签——你，即是Galaxias。\n\nGalaxias 支持通用模版下载，欢迎拿去二次创作。解压后，打开 profile.js 就能改名字、自我介绍和联系方式。想换封面、作品或星球里的故事，照着包里的中文 README.md 修改即可。\n\n🪐 [先逛逛在线 Demo](https://eliahthecreator.github.io/galaxias/demo/)\n\n📦 [直接下载可编辑模板（ZIP，约 4.1 MB）](https://eliahthecreator.github.io/galaxias/demo/galaxias-template.zip)"
+      },
+      {
+        "title": "涅槃：德沙之诗",
+        "text": "# 《涅槃：德沙之诗》\n\nRenovatio: The Lay of Dotzza\n\n当凡人获得神力，他会重建故土，还是挑战诸神？\n\n这是一次关于失落、复仇与重生的沉浸式奇幻叙事体验。点燃黑幕，走入混元大陆，在音乐与流动画面中，探索双神、王国与德沙的命运。\n\n故事仍在续写，欢迎你来，亲手点燃它的开篇。\n\n[进入《德沙之诗》](https://eliahthecreator.github.io/primordial-chronicles/)"
+      },
+      {
         "title": "3D mapping skill",
         "source": "https://eliahthecreator.github.io/assets/skills/ai-video-dynamic-3d-mapping-skill.md",
         "download": "assets/exploration/3d-mapping-skill.md",

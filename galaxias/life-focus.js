@@ -1,12 +1,12 @@
 import { keywordTopics, internshipTopics, explorationTopics, lifeTopics } from './satellite-topics.js?v=2';
-import { renderExplorationContent } from './exploration-reader.js?v=2';
+import { renderExplorationContent } from './exploration-reader.js?v=3';
 import { createInternshipReader } from './internship-reader.js?v=7';
 import { createUranusSurface, createExplorationSurface, createIcyMoonSurface, createMoonSurface } from './planet-surface.js?v=7';
 import { createInternshipSurfaces, addKlingRing } from './internship-satellites.js?v=8';
 import { universeMotion } from './universe-motion.js?v=2';
 import * as THREE from './three.module.js';
-import { createDrawingGallery } from './drawing-gallery.js?v=26';
-import { createTravelGallery } from './travel-gallery.js?v=31';
+import { createDrawingGallery } from './drawing-gallery.js?v=27';
+import { createTravelGallery } from './travel-gallery.js?v=34';
 
 export function createLifeFocus({ sceneEl, camera, planet, system, kind='life' }) {
   const keywords=kind==='keywords',internship=kind==='internship',exploration=kind==='exploration',isLife=kind==='life';

@@ -1,4 +1,4 @@
-import { explorationContent } from './exploration-content.js?v=2';
+import { explorationContent } from './exploration-content.js?v=3';
 
 function inline(parent,text){
   const pattern=/(\[[^\]]+\]\([^\s)]+\)|`[^`]+`|\*\*[^*]+\*\*)/g;let start=0;
@@ -52,7 +52,7 @@ export function renderExplorationContent(topic,ui){
   const tabs=document.createElement('div');tabs.className='exploration-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Agent应用');
   const links=document.createElement('div');links.className='exploration-doc-links';
   const article=document.createElement('article');article.className='exploration-markdown';article.id='exploration-'+topic.name;article.setAttribute('role','tabpanel');
-  function select(index){const doc=content.docs[index];Array.from(tabs.children).forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});links.replaceChildren();for(const [text,href,download]of [['查看原文 ↗',doc.source,false],['下载 Markdown',doc.download,true]]){const a=document.createElement('a');a.textContent=text;a.href=href;if(download)a.download='';else{a.target='_blank';a.rel='noopener noreferrer';}links.append(a);}bilingualArticle(article,doc);ui.scrollTop=0;}
+  function select(index){const doc=content.docs[index];Array.from(tabs.children).forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});links.replaceChildren();for(const [text,href,download]of [['查看原文 ↗',doc.source,false],['下载 Markdown',doc.download,true]]){if(!href)continue;const a=document.createElement('a');a.textContent=text;a.href=href;if(download)a.download='';else{a.target='_blank';a.rel='noopener noreferrer';}links.append(a);}links.hidden=!links.childElementCount;if(doc.en)bilingualArticle(article,doc);else markdown(article,doc.text);ui.scrollTop=0;}
   content.docs.forEach((doc,i)=>{const button=document.createElement('button');button.type='button';button.textContent=doc.title;button.setAttribute('role','tab');button.setAttribute('aria-controls',article.id);button.onclick=()=>select(i);button.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:-1)+content.docs.length)%content.docs.length;select(next);tabs.children[next].focus();}};tabs.append(button);});
   if(content.docs.length>1)body.append(tabs);body.append(links,article);select(0);
 }

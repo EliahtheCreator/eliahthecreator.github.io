@@ -1,16 +1,18 @@
 // Photo order and locations follow Eliah's confirmed attachment numbering.
 const cities = [
+  { id: 'hangzhou', name: 'Hangzhou', zh: '杭州', country: 'China*', photos: [91, 92, 93, 94] },
+  { id: 'fuzhou', name: 'Fuzhou', zh: '福州', country: 'China*', photos: [88, 89, 90] },
   { id: 'luoyang', name: 'Luoyang', zh: '洛阳', country: 'China*', photos: [79, 80] },
   { id: 'xiamen', name: 'Xiamen', zh: '厦门', country: 'China*', photos: [81, 82, 83] },
-  { id: 'tibet', name: 'Tibet', zh: '西藏', country: 'China*', photos: [75, 76, 77, 71, 72, 73, 74, 78] },
+  { id: 'tibet', name: 'Xizang', zh: '西藏', country: 'China*', photos: [75, 76, 77, 71, 72, 73, 74, 78] },
   { id: 'ulanqab', name: 'Ulanqab', zh: '乌兰察布', country: 'China*', photos: [66, 67, 68, 69, 70] },
-  { id: 'beijing', name: 'Beijing', zh: '北京', country: 'China*', photos: [62, 64, 65, 63] },
+  { id: 'beijing', name: 'Beijing', zh: '北京', country: 'China*', photos: [62, 64, 65, 63, 85, 86, 87] },
   { id: 'sanya', name: 'Sanya', zh: '三亚', country: 'China*', photos: [58, 59, 60, 61] },
   { id: 'florence', name: 'Florence', zh: '佛罗伦萨', country: 'Italy', photos: [1, 6] },
   { id: 'venice', name: 'Venezia', zh: '威尼斯', country: 'Italy', photos: [33, 34, 35, 36, 37] },
   { id: 'rome', name: 'Rome', zh: '罗马', country: 'Italy', photos: [3, 5, 7] },
   { id: 'lucerne', name: 'Lucerne', zh: '琉森', country: 'Switzerland', photos: [2, 4, 12, 11, 8, 13] },
-  { id: 'interlaken', name: 'Interlaken', zh: '因特拉肯', country: 'Switzerland', photos: [18, 19, 20, 21, 22] },
+  { id: 'interlaken', name: 'Interlaken', zh: '因特拉肯', country: 'Switzerland', photos: [18, 19, 20, 21, 22, 84] },
   { id: 'berne', name: 'Berne', zh: '伯尔尼', country: 'Switzerland', photos: [23, 24, 25, 26, 38] },
   { id: 'obwalden', name: 'Obwalden', zh: '瓦尔登', country: 'Switzerland', photos: [14, 15, 16, 17] },
   { id: 'paris', name: 'Paris', zh: '巴黎', country: 'France', photos: [46, 50, 42, 47, 41, 45, 51, 44, 40, 48, 49, 43] },
@@ -27,13 +29,13 @@ const countries = [
   { id: 'france', name: 'France', zh: '法国', cities: ['paris', 'colmar'] },
   { id: 'germany', name: 'Germany', zh: '德国', cities: ['bayern'] },
   { id: 'liechtenstein', name: 'Liechtenstein', zh: '列支敦士登', cities: ['vaduz'] },
-  { id: 'china', name: 'China*', zh: '中国', cities: ['sanya', 'beijing', 'ulanqab', 'tibet', 'luoyang', 'xiamen'] },
+  { id: 'china', name: 'China*', zh: '中国', cities: ['sanya', 'beijing', 'ulanqab', 'tibet', 'luoyang', 'xiamen', 'fuzhou', 'hangzhou'] },
   { id: 'georgia', name: 'Georgia', zh: '格鲁吉亚', cities: [], planned: true },
   { id: 'armenia', name: 'Armenia', zh: '亚美尼亚', cities: [], planned: true },
   { id: 'azerbaijan', name: 'Azerbaijan', zh: '阿塞拜疆', cities: [], planned: true }
 ];
 const countryMaps = {
-  china: { src: 'assets/maps/china-outline-glow.svg', width: 1536, height: 1024, markers: { sanya: [51.5, 94.5], beijing: [66.3, 37.8], ulanqab: [60.5, 35.3], tibet: [28, 64], luoyang: [59, 53], xiamen: [66, 77] } },
+  china: { src: 'assets/maps/china-outline-glow.svg', width: 1536, height: 1024, markers: { sanya: [51.5, 94.5], beijing: [66.3, 37.8], ulanqab: [60.5, 35.3], tibet: [28, 64], luoyang: [59, 53], xiamen: [66, 77], fuzhou: [68.5, 72], hangzhou: [71, 62] } },
   liechtenstein: { src: 'assets/maps/liechtenstein-outline-glow.svg', width: 1064, height: 1479, markers: { vaduz: [37, 55] } },
   switzerland: { src: 'assets/maps/switzerland-outline-glow.svg', width: 1479, height: 1064, markers: { lucerne: [50.5, 41.5], obwalden: [50, 51], interlaken: [40.5, 54], berne: [33, 42] } },
   georgia: { src: 'assets/maps/georgia-outline-glow.svg', width: 1709, height: 920, markers: {} },
@@ -58,6 +60,10 @@ const worldLocations = {
 };
 const photos = cities.flatMap(city => city.photos.map(number => ({ number, city })));
 const photoCaptions = {
+  91: '西湖', 92: '青山湖', 93: '青山湖', 94: '青山湖',
+  88: '平潭', 89: '平潭', 90: '平潭',
+  84: '因特拉肯 · Interlaken', 85: '圆明园',
+  86: 'Kling AI', 87: 'Kling AI',
   71: '纳木错之行 · 雪山', 72: '纳木错之行 · 经幡',
   73: '纳木错之行 · 沿途', 74: '布达拉宫 · Potala Palace',
   75: '纳木错 · Namtso', 76: '纳木错 · Namtso',
@@ -85,7 +91,7 @@ const photoCaptions = {
   57: 'Silent Hill',
   62: '圆明园', 63: '国贸中心', 64: '圆明园', 65: '圆明园'
 };
-const videoSources = { 17: 'assets/travel/17-video.mp4', 40: 'assets/travel/40-video.mp4' };
+const videoSources = { 17: 'assets/travel/17-video.mp4', 40: 'assets/travel/40-video.mp4', 91: 'assets/travel/91-video.mp4' };
 const imagePath = (number, size) => `assets/travel/${String(number).padStart(2, '0')}-${size}.jpg`;
 
 export function createTravelGallery() {

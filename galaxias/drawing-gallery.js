@@ -3,10 +3,10 @@ import { careerReflection } from './career-reflection.js?v=3';
 import { bindDetailExit, revealDetailPanel } from './detail-interaction.js?v=2';
 import * as THREE from './three.module.js';
 const drawingWorks=[{title:'no title',zh:'',src:'assets/drawing/work-1.jpg'},{title:'Tears of Steel',zh:'钢铁之泪',src:'assets/drawing/work-2.jpg'},{title:'Embrace my heart',zh:'天空拥抱我破碎的心灵',src:'assets/drawing/work-3.jpg'},
- {title:'Untitled IV',zh:'',src:'assets/drawing/work-4.jpg'},
- {title:'Untitled V',zh:'',src:'assets/drawing/work-5.jpg'},
- {title:'Untitled VI',zh:'',src:'assets/drawing/work-6.jpg'},
- {title:'Untitled VII',zh:'',src:'assets/drawing/work-7.jpg'}];
+ {title:'下雨了，要不要一起听音乐？',zh:'',src:'assets/drawing/work-4.jpg'},
+ {title:'No title',zh:'',src:'assets/drawing/work-5.jpg'},
+ {title:'No title',zh:'',src:'assets/drawing/work-6.jpg'},
+ {title:'临摹',zh:'',src:'assets/drawing/work-7.jpg'}];
 export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,kind='drawing'}){
  const thinking=kind==='thinking';
  const works=thinking?[{title:'Mjölnir',zh:'职业的思考'},{title:'Yggdrasil',zh:'生命的思考'},{title:'On My Way',zh:'我一直在路上'}]:drawingWorks;
@@ -48,7 +48,7 @@ export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,
   viewer.hidden=false;
   detailReveal=revealDetailPanel(viewer);
  }
- viewer.querySelector('button').onclick=closeViewer;viewer.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeViewer();}});viewer.addEventListener('cancel',e=>{e.preventDefault();closeViewer();});
+ viewer.querySelector('button').onclick=returnOverview;viewer.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();returnOverview();}});viewer.addEventListener('cancel',e=>{e.preventDefault();returnOverview();});
  let phase='closed',saved,startTime,hovered=-1,down,dragged=false,yaw=0,pitch=.1,distance=8,fromPosition=new THREE.Vector3(),fromQuaternion=new THREE.Quaternion(),endPosition=new THREE.Vector3(),endQuaternion=new THREE.Quaternion();const look=camera.clone();
  let focusIndex=-1,reframe=null,overviewDistance=8,skyQuaternion=new THREE.Quaternion();
  const lift=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),1.05);
@@ -60,7 +60,7 @@ export function createDrawingGallery({sceneEl,camera,system,panel,getReturnView,
  function destination(){const {direction,right,up}=viewBasis();const scale=distance*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));const target=focusIndex<0?overviewCenter.clone().add(group.position):positions[focusIndex].clone().add(group.position).addScaledVector(right,scale*camera.aspect*.5).addScaledVector(up,scale*.1);endPosition.copy(direction).multiplyScalar(distance).add(target);look.position.copy(endPosition);look.lookAt(target);endQuaternion.copy(look.quaternion);}
  function returnOverview(){closeViewer();select(-1);focusIndex=-1;yaw=0;pitch=.1;distance=fitOverview();destination();reframe={position:camera.position.clone(),quaternion:camera.quaternion.clone(),start:performance.now()};}
 
- function exit(){if(phase==='closed'||phase==='leaving')return;if(!viewer.hidden){closeViewer();return;}releaseTraces();closeViewer();greeting.hidden=true;reframe=null;phase='leaving';startTime=performance.now();fromPosition.copy(camera.position);fromQuaternion.copy(camera.quaternion);endPosition.copy(saved.position);endQuaternion.copy(saved.quaternion);skyQuaternion.copy(fromQuaternion).multiply(lift);preview.hidden=true;greeting.hidden=!thinking;greeting.style.opacity='0';centerGreeting();ui.classList.add('in-transit');}
+ function exit(){if(phase==='closed'||phase==='leaving')return;if(!viewer.hidden){returnOverview();return;}releaseTraces();closeViewer();greeting.hidden=true;reframe=null;phase='leaving';startTime=performance.now();fromPosition.copy(camera.position);fromQuaternion.copy(camera.quaternion);endPosition.copy(saved.position);endQuaternion.copy(saved.quaternion);skyQuaternion.copy(fromQuaternion).multiply(lift);preview.hidden=true;greeting.hidden=!thinking;greeting.style.opacity='0';centerGreeting();ui.classList.add('in-transit');}
  ui.querySelector('button').onclick=exit;
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
  function hit(e){const rect=sceneEl.querySelector('canvas').getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObjects(targets)[0]?.object.userData.index??-1;}
